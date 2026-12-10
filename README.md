@@ -4,7 +4,9 @@
 
 Browser extensions that "dark-mode" a page invert or filter whole images, so skin turns green, skies turn orange and every panel looks like a photo negative. Manhwa Night instead finds the parts of each image that are *paper*: the white gutters between panels and the white inside speech bubbles. It paints only those dark and turns the lettering on them light. Every artwork pixel stays exactly as drawn.
 
-![before / after](docs/demo.png)
+![Original on the left, Manhwa Night on the right: the gutter and the speech bubble are dark, the artwork is unchanged](docs/demo.png)
+
+<sub>Left: original. Right: with Manhwa Night. The sample panel belongs to its authors and is shown only to demonstrate the extension.</sub>
 
 [ภาษาไทย](README.th.md)
 
@@ -98,4 +100,4 @@ All the image logic is in `extension/processor.js`, which is plain JavaScript wi
 
 ## License
 
-[MIT](LICENSE). The eval set downloaded by `npm run eval:fetch` is not part of this repository: its annotations are CC BY-NC 4.0 and the artwork belongs to its authors.
+[MIT](LICENSE). The eval set downloaded by `npm run eval:fetch` is not part of this repository: its annotations are CC BY-NC 4.0 and the artwork belongs to its authors. The sample panel in `docs/demo.png` also belongs to its authors and is not covered by the MIT license.
