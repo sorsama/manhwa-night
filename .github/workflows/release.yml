@@ -12,8 +12,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -25,7 +25,7 @@ jobs:
       - run: npx playwright-core install --with-deps chromium
       - name: E2E (Chromium)
         run: npm run test:e2e
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: dist
           path: dist/
@@ -37,8 +37,8 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           name: dist
           path: dist
@@ -68,13 +68,13 @@ jobs:
         run: |
           if [ -n "$CWS_EXTENSION_ID" ]; then echo "set=true" >> "$GITHUB_OUTPUT"
           else echo "::notice::Chrome Web Store secrets are not set; skipped."; fi
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: steps.secrets.outputs.set
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: steps.secrets.outputs.set
         with:
           node-version: 22
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         if: steps.secrets.outputs.set
         with:
           name: dist
@@ -94,16 +94,16 @@ jobs:
         run: |
           if [ -n "$WEB_EXT_API_KEY" ]; then echo "set=true" >> "$GITHUB_OUTPUT"
           else echo "::notice::addons.mozilla.org secrets are not set; skipped."; fi
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: steps.secrets.outputs.set
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: steps.secrets.outputs.set
         with:
           node-version: 22
           cache: npm
       - run: npm ci
         if: steps.secrets.outputs.set
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         if: steps.secrets.outputs.set
         with:
           name: dist
