@@ -1,7 +1,7 @@
 name: Release
 # Push a tag like v1.6.1 (made by `npm version`) to test, build, create a GitHub release,
-# and submit the new version to the Chrome Web Store and to addons.mozilla.org.
-# A store whose secrets are not set is skipped. See RELEASING.md.
+# and submit the new version to addons.mozilla.org (skipped while its secrets are not set).
+# See RELEASING.md.
 on:
   push:
     tags: ['v*']
@@ -52,36 +52,6 @@ jobs:
           cp dist/manhwa-night-firefox.xpi "manhwa-night-$version-firefox-unsigned.xpi"
           gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file notes.md --verify-tag \
             "manhwa-night-$version-chrome.zip" "manhwa-night-$version-firefox-unsigned.xpi"
-
-  chrome-web-store:
-    needs: build
-    runs-on: ubuntu-latest
-    env:
-      CWS_PUBLISHER_ID: ${{ secrets.CWS_PUBLISHER_ID }}
-      CWS_EXTENSION_ID: ${{ secrets.CWS_EXTENSION_ID }}
-      CWS_SERVICE_ACCOUNT_JSON: ${{ secrets.CWS_SERVICE_ACCOUNT_JSON }}
-      CWS_CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
-      CWS_CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
-      CWS_REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
-    steps:
-      - id: secrets
-        run: |
-          if [ -n "$CWS_EXTENSION_ID" ]; then echo "set=true" >> "$GITHUB_OUTPUT"
-          else echo "::notice::Chrome Web Store secrets are not set; skipped."; fi
-      - uses: actions/checkout@v7
-        if: steps.secrets.outputs.set
-      - uses: actions/setup-node@v7
-        if: steps.secrets.outputs.set
-        with:
-          node-version: 22
-      - uses: actions/download-artifact@v8
-        if: steps.secrets.outputs.set
-        with:
-          name: dist
-          path: dist
-      - name: Upload and submit for review
-        if: steps.secrets.outputs.set
-        run: node scripts/cws-publish.js dist/manhwa-night-chrome.zip
 
   firefox-add-ons:
     needs: build

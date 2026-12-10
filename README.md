@@ -87,7 +87,7 @@ npm run eval:fetch     # download the annotated eval set (≈290 MB) into eval-d
 npm run eval           # run it -> eval-runs/latest/ (side-by-side sheets + results.json)
 ```
 
-All the image logic is in `extension/processor.js`, which is plain JavaScript with no dependencies. It runs unchanged in the page, in a worker, in the Firefox background page and in Node. See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow used to change it without regressions, and [RELEASING.md](RELEASING.md) for how a version tag is published to GitHub, the Chrome Web Store and Firefox Add-ons.
+All the image logic is in `extension/processor.js`, which is plain JavaScript with no dependencies. It runs unchanged in the page, in a worker, in the Firefox background page and in Node. See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow used to change it without regressions, and [RELEASING.md](RELEASING.md) for how a version tag is published to GitHub and Firefox Add-ons.
 
 ## Limitations
 
