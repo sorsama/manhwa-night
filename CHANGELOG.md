@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.7.0
 
 - **Soft-edged pages.** A white page whose panels fade into it (no border, a blur, haze) used to stay white as a whole, because most of its edge was a gradient. A white area that holds blank bands of printed white from side to side is now the page whatever its edges look like, and turns dark.
 - **Protection boxes for panels that fade into the page.** The drawing is cut into boxes at the blank bands and margins between panels. Where the page ends softly in a box, the box keeps all of its white and the page is painted up to its straight sides, instead of creeping into the fade as a ragged dark blot. The popup has a three-way choice for it: **Auto** (panels that fade into the page, the default), **All panels** (every panel keeps its white, which leaves more white) and **Off**.
