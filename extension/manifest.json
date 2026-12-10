@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Manhwa Night",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "Turns white gutters and speech bubbles in manhwa/webtoon images dark for night reading, without changing the artwork's colors.",
   "permissions": [
     "storage",

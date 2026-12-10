@@ -1,6 +1,6 @@
 {
   "name": "manhwa-night",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "Browser extension for reading manhwa/webtoons at night: dark gutters and speech bubbles, artwork untouched",
   "scripts": {
     "test": "node --test test/processor.test.js",
