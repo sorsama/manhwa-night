@@ -1,0 +1,56 @@
+{
+  "extDescription": {
+    "message": "Menggelapkan celah putih dan balon ucapan pada gambar manhwa/webtoon untuk membaca di malam hari, tanpa mengubah warna gambarnya."
+  },
+  "cmdToggle": {
+    "message": "Aktifkan/nonaktifkan Manhwa Night di situs ini"
+  },
+  "enableSite": {
+    "message": "Aktifkan di situs ini"
+  },
+  "whiteSensitivity": {
+    "message": "Sensitivitas warna putih"
+  },
+  "thresholdHint": {
+    "message": "Nilai rendah = putih keabu-abuan ikut terdeteksi / Nilai tinggi = hanya putih murni"
+  },
+  "darkenBubbles": {
+    "message": "Gelapkan balon ucapan"
+  },
+  "grayPages": {
+    "message": "Manga hitam-putih: balik warna seluruh halaman"
+  },
+  "pageBg": {
+    "message": "Gelapkan juga latar belakang halaman"
+  },
+  "colorBackground": {
+    "message": "Latar"
+  },
+  "colorBubble": {
+    "message": "Balon"
+  },
+  "colorText": {
+    "message": "Teks"
+  },
+  "shortcutHint": {
+    "message": "Pintasan Alt+Shift+N: aktifkan/nonaktifkan di situs saat ini"
+  },
+  "language": {
+    "message": "Bahasa"
+  },
+  "languageAuto": {
+    "message": "Otomatis (bahasa browser)"
+  },
+  "unavailable": {
+    "message": "Tidak tersedia di halaman ini"
+  },
+  "reset": {
+    "message": "Atur ulang"
+  },
+  "close": {
+    "message": "Tutup"
+  },
+  "hue": {
+    "message": "Rona warna"
+  }
+}

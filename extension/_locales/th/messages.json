@@ -1,0 +1,56 @@
+{
+  "extDescription": {
+    "message": "เปลี่ยนช่องว่างสีขาวและกล่องคำพูดในภาพมังฮวา/เว็บตูนให้มืดสำหรับอ่านตอนกลางคืน โดยไม่เปลี่ยนสีของภาพวาด"
+  },
+  "cmdToggle": {
+    "message": "เปิด/ปิด Manhwa Night บนเว็บนี้"
+  },
+  "enableSite": {
+    "message": "เปิดใช้บนเว็บนี้"
+  },
+  "whiteSensitivity": {
+    "message": "ความไวต่อสีขาว"
+  },
+  "thresholdHint": {
+    "message": "ค่าต่ำ = จับสีขาวอมเทาได้มากขึ้น / ค่าสูง = จับเฉพาะขาวจริง"
+  },
+  "darkenBubbles": {
+    "message": "ทำกล่องคำพูดให้มืด"
+  },
+  "grayPages": {
+    "message": "มังงะขาวดำ: กลับสีทั้งหน้า"
+  },
+  "pageBg": {
+    "message": "ทำพื้นหลังเว็บให้มืดด้วย"
+  },
+  "colorBackground": {
+    "message": "พื้นหลัง"
+  },
+  "colorBubble": {
+    "message": "กล่องคำพูด"
+  },
+  "colorText": {
+    "message": "ตัวอักษร"
+  },
+  "shortcutHint": {
+    "message": "คีย์ลัด Alt+Shift+N เปิด/ปิดบนเว็บปัจจุบัน"
+  },
+  "language": {
+    "message": "ภาษา"
+  },
+  "languageAuto": {
+    "message": "อัตโนมัติ (ตามเบราว์เซอร์)"
+  },
+  "unavailable": {
+    "message": "ใช้กับหน้านี้ไม่ได้"
+  },
+  "reset": {
+    "message": "รีเซ็ต"
+  },
+  "close": {
+    "message": "ปิด"
+  },
+  "hue": {
+    "message": "เฉดสี"
+  }
+}

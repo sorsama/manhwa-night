@@ -1,0 +1,56 @@
+{
+  "extDescription": {
+    "message": "Assombrit les marges blanches et les bulles des images de manhwa/webtoon pour lire la nuit, sans modifier les couleurs du dessin."
+  },
+  "cmdToggle": {
+    "message": "Activer ou désactiver Manhwa Night sur ce site"
+  },
+  "enableSite": {
+    "message": "Activer sur ce site"
+  },
+  "whiteSensitivity": {
+    "message": "Sensibilité au blanc"
+  },
+  "thresholdHint": {
+    "message": "Valeur basse = détecte aussi les blancs grisâtres / Valeur haute = blanc pur uniquement"
+  },
+  "darkenBubbles": {
+    "message": "Assombrir les bulles"
+  },
+  "grayPages": {
+    "message": "Manga noir et blanc : inverser toute la page"
+  },
+  "pageBg": {
+    "message": "Assombrir aussi le fond de la page"
+  },
+  "colorBackground": {
+    "message": "Fond"
+  },
+  "colorBubble": {
+    "message": "Bulles"
+  },
+  "colorText": {
+    "message": "Texte"
+  },
+  "shortcutHint": {
+    "message": "Raccourci Alt+Shift+N : activer ou désactiver sur le site actuel"
+  },
+  "language": {
+    "message": "Langue"
+  },
+  "languageAuto": {
+    "message": "Automatique (langue du navigateur)"
+  },
+  "unavailable": {
+    "message": "Indisponible sur cette page"
+  },
+  "reset": {
+    "message": "Réinitialiser"
+  },
+  "close": {
+    "message": "Fermer"
+  },
+  "hue": {
+    "message": "Teinte"
+  }
+}

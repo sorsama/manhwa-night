@@ -18,6 +18,7 @@ Browser extensions that "dark-mode" a page invert or filter whole images, so ski
 - **Artwork is protected.** Eye highlights, white shirts, pale skin, glare, haze, clouds, white hair and art that breaks out of a panel are left as drawn.
 - **Black & white manga pages** are detected automatically (no color, screentone) and inverted as a whole, the usual dark mode for manga. There is no color to protect on those pages. This can be switched off.
 - Works per site (toolbar button or `Alt+Shift+N`). You can set the threshold, the colors, and whether bubbles and manga pages are converted.
+- The popup follows the browser's language, or the one you pick in it: English, ไทย, 한국어, 日本語, 简体中文, 繁體中文, Español, Português (Brasil), Bahasa Indonesia, Français.
 - Chrome, Edge, Brave, Arc, Opera, and Gecko browsers (Firefox, Zen, Floorp, LibreWolf).
 - No data collection and no remote servers. Images are only re-read from the addresses the page itself loaded them from.
 

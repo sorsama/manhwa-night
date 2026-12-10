@@ -1,0 +1,74 @@
+{
+  "extDescription": {
+    "message": "Turns white gutters and speech bubbles in manhwa/webtoon images dark for night reading, without changing the artwork's colors.",
+    "description": "Extension description in the browser and the stores. 132 characters at most."
+  },
+  "cmdToggle": {
+    "message": "Toggle Manhwa Night on this site",
+    "description": "Name of the keyboard shortcut in the browser's shortcut settings."
+  },
+  "enableSite": {
+    "message": "Enable on this site",
+    "description": "Popup: main switch for the site in the current tab."
+  },
+  "whiteSensitivity": {
+    "message": "White sensitivity",
+    "description": "Popup: label of the threshold slider (200-250)."
+  },
+  "thresholdHint": {
+    "message": "Lower = also catches greyish white / Higher = only true white",
+    "description": "Popup: hint under the threshold slider."
+  },
+  "darkenBubbles": {
+    "message": "Darken speech bubbles",
+    "description": "Popup: switch for speech bubbles."
+  },
+  "grayPages": {
+    "message": "B&W manga: invert the whole page",
+    "description": "Popup: switch for black-and-white manga pages."
+  },
+  "pageBg": {
+    "message": "Darken the page background too",
+    "description": "Popup: switch for the web page's own background."
+  },
+  "colorBackground": {
+    "message": "Background",
+    "description": "Popup: label under a color picker. Keep it short."
+  },
+  "colorBubble": {
+    "message": "Bubbles",
+    "description": "Popup: label under a color picker. Keep it short."
+  },
+  "colorText": {
+    "message": "Text",
+    "description": "Popup: label under a color picker. Keep it short."
+  },
+  "shortcutHint": {
+    "message": "Shortcut: Alt+Shift+N turns it on/off on the current site",
+    "description": "Popup: hint about the keyboard shortcut."
+  },
+  "language": {
+    "message": "Language",
+    "description": "Popup: label of the language list."
+  },
+  "languageAuto": {
+    "message": "Auto (browser language)",
+    "description": "Popup: first entry of the language list, follows the browser's language."
+  },
+  "unavailable": {
+    "message": "Not available on this page",
+    "description": "Popup: shown instead of the site name on pages the extension cannot run on (browser pages, the new tab)."
+  },
+  "reset": {
+    "message": "Reset",
+    "description": "Color picker: button that puts the default color back. Keep it short."
+  },
+  "close": {
+    "message": "Close",
+    "description": "Label of the button that closes the color picker or the language list."
+  },
+  "hue": {
+    "message": "Hue",
+    "description": "Color picker: label of the hue slider."
+  }
+}

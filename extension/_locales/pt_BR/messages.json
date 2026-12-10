@@ -1,0 +1,56 @@
+{
+  "extDescription": {
+    "message": "Escurece as margens brancas e os balões de fala em imagens de manhwa/webtoon para ler à noite, sem alterar as cores da arte."
+  },
+  "cmdToggle": {
+    "message": "Ativar ou desativar o Manhwa Night neste site"
+  },
+  "enableSite": {
+    "message": "Ativar neste site"
+  },
+  "whiteSensitivity": {
+    "message": "Sensibilidade ao branco"
+  },
+  "thresholdHint": {
+    "message": "Valor baixo = detecta também brancos acinzentados / Valor alto = só branco puro"
+  },
+  "darkenBubbles": {
+    "message": "Escurecer os balões de fala"
+  },
+  "grayPages": {
+    "message": "Mangá preto e branco: inverter a página inteira"
+  },
+  "pageBg": {
+    "message": "Escurecer também o fundo da página"
+  },
+  "colorBackground": {
+    "message": "Fundo"
+  },
+  "colorBubble": {
+    "message": "Balões"
+  },
+  "colorText": {
+    "message": "Texto"
+  },
+  "shortcutHint": {
+    "message": "Atalho Alt+Shift+N: ativa ou desativa no site atual"
+  },
+  "language": {
+    "message": "Idioma"
+  },
+  "languageAuto": {
+    "message": "Automático (idioma do navegador)"
+  },
+  "unavailable": {
+    "message": "Indisponível nesta página"
+  },
+  "reset": {
+    "message": "Redefinir"
+  },
+  "close": {
+    "message": "Fechar"
+  },
+  "hue": {
+    "message": "Matiz"
+  }
+}

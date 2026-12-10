@@ -1,0 +1,56 @@
+{
+  "extDescription": {
+    "message": "将韩漫/条漫图片中的白色留白和对话气泡变暗，适合夜间阅读，且不改变画面本身的颜色。"
+  },
+  "cmdToggle": {
+    "message": "在此网站上开启/关闭 Manhwa Night"
+  },
+  "enableSite": {
+    "message": "在此网站上启用"
+  },
+  "whiteSensitivity": {
+    "message": "白色灵敏度"
+  },
+  "thresholdHint": {
+    "message": "数值低 = 偏灰的白色也会被识别 / 数值高 = 只识别纯白"
+  },
+  "darkenBubbles": {
+    "message": "将对话气泡变暗"
+  },
+  "grayPages": {
+    "message": "黑白漫画：整页反色"
+  },
+  "pageBg": {
+    "message": "同时将网页背景变暗"
+  },
+  "colorBackground": {
+    "message": "背景"
+  },
+  "colorBubble": {
+    "message": "气泡"
+  },
+  "colorText": {
+    "message": "文字"
+  },
+  "shortcutHint": {
+    "message": "快捷键 Alt+Shift+N：在当前网站上开启/关闭"
+  },
+  "language": {
+    "message": "语言"
+  },
+  "languageAuto": {
+    "message": "自动（浏览器语言）"
+  },
+  "unavailable": {
+    "message": "此页面无法使用"
+  },
+  "reset": {
+    "message": "重置"
+  },
+  "close": {
+    "message": "关闭"
+  },
+  "hue": {
+    "message": "色相"
+  }
+}

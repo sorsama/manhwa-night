@@ -35,6 +35,14 @@ Please do not attach whole chapters. A cropped panel is enough.
 - **No dependencies.** The same file runs in a page, a worker, a Gecko background page and Node.
 - **Keep hot loops in small functions.** V8 does not optimise very large functions well, so the per-pixel passes live in their own helpers (`classify`, `labelWhite`, `panelWalls`, `neckSplit`, `compStats`, `findGlyphs`, `shadowEdges`).
 
+## Adding or fixing a translation
+
+The texts are in `extension/_locales/<code>/messages.json`, one folder per language (`en` is the default and carries a note for each message).
+
+1. Copy `extension/_locales/en/` to a folder named after the [locale code](https://developer.chrome.com/docs/extensions/reference/api/i18n#locales) (for example `de` or `pt_BR`) and translate each `message`. Leave the keys as they are, and keep `extDescription` within 132 characters.
+2. Add the language to `LANGS` in `extension/popup.js`, with its name written in that language.
+3. Run `npm test`. `test/locales.test.js` fails when a language misses a key or is not in the popup's list.
+
 ## Pull requests
 
 Keep one fix or feature per PR, include the test, and paste the `compare.js` summary in the description.

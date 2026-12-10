@@ -1,0 +1,56 @@
+{
+  "extDescription": {
+    "message": "Oscurece los márgenes blancos y los globos de diálogo de manhwa/webtoon para leer de noche, sin cambiar los colores del dibujo."
+  },
+  "cmdToggle": {
+    "message": "Activar o desactivar Manhwa Night en este sitio"
+  },
+  "enableSite": {
+    "message": "Activar en este sitio"
+  },
+  "whiteSensitivity": {
+    "message": "Sensibilidad al blanco"
+  },
+  "thresholdHint": {
+    "message": "Valor bajo = detecta también blancos grisáceos / Valor alto = solo blanco puro"
+  },
+  "darkenBubbles": {
+    "message": "Oscurecer los globos de diálogo"
+  },
+  "grayPages": {
+    "message": "Manga en blanco y negro: invertir toda la página"
+  },
+  "pageBg": {
+    "message": "Oscurecer también el fondo de la página"
+  },
+  "colorBackground": {
+    "message": "Fondo"
+  },
+  "colorBubble": {
+    "message": "Globos"
+  },
+  "colorText": {
+    "message": "Texto"
+  },
+  "shortcutHint": {
+    "message": "Atajo Alt+Shift+N: activa o desactiva en el sitio actual"
+  },
+  "language": {
+    "message": "Idioma"
+  },
+  "languageAuto": {
+    "message": "Automático (idioma del navegador)"
+  },
+  "unavailable": {
+    "message": "No disponible en esta página"
+  },
+  "reset": {
+    "message": "Restablecer"
+  },
+  "close": {
+    "message": "Cerrar"
+  },
+  "hue": {
+    "message": "Tono"
+  }
+}

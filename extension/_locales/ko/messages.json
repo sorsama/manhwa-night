@@ -1,0 +1,56 @@
+{
+  "extDescription": {
+    "message": "만화·웹툰 이미지의 흰 여백과 말풍선을 어둡게 바꿔 밤에도 편하게 읽을 수 있습니다. 그림의 색은 바꾸지 않습니다."
+  },
+  "cmdToggle": {
+    "message": "이 사이트에서 Manhwa Night 켜기/끄기"
+  },
+  "enableSite": {
+    "message": "이 사이트에서 사용"
+  },
+  "whiteSensitivity": {
+    "message": "흰색 감도"
+  },
+  "thresholdHint": {
+    "message": "낮은 값 = 회색빛 흰색까지 감지 / 높은 값 = 순수한 흰색만 감지"
+  },
+  "darkenBubbles": {
+    "message": "말풍선 어둡게 하기"
+  },
+  "grayPages": {
+    "message": "흑백 만화: 페이지 전체 반전"
+  },
+  "pageBg": {
+    "message": "웹페이지 배경도 어둡게 하기"
+  },
+  "colorBackground": {
+    "message": "배경"
+  },
+  "colorBubble": {
+    "message": "말풍선"
+  },
+  "colorText": {
+    "message": "글자"
+  },
+  "shortcutHint": {
+    "message": "단축키 Alt+Shift+N: 현재 사이트에서 켜기/끄기"
+  },
+  "language": {
+    "message": "언어"
+  },
+  "languageAuto": {
+    "message": "자동 (브라우저 언어)"
+  },
+  "unavailable": {
+    "message": "이 페이지에서는 사용할 수 없습니다"
+  },
+  "reset": {
+    "message": "초기화"
+  },
+  "close": {
+    "message": "닫기"
+  },
+  "hue": {
+    "message": "색조"
+  }
+}

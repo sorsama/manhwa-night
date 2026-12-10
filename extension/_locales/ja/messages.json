@@ -1,0 +1,56 @@
+{
+  "extDescription": {
+    "message": "マンファ/ウェブトゥーン画像の白い余白と吹き出しを暗くして、夜でも読みやすくします。絵の色は変えません。"
+  },
+  "cmdToggle": {
+    "message": "このサイトで Manhwa Night をオン/オフ"
+  },
+  "enableSite": {
+    "message": "このサイトで有効にする"
+  },
+  "whiteSensitivity": {
+    "message": "白の検出感度"
+  },
+  "thresholdHint": {
+    "message": "低い値 = グレーがかった白も検出 / 高い値 = 真っ白のみ検出"
+  },
+  "darkenBubbles": {
+    "message": "吹き出しを暗くする"
+  },
+  "grayPages": {
+    "message": "白黒マンガ: ページ全体を反転"
+  },
+  "pageBg": {
+    "message": "ページの背景も暗くする"
+  },
+  "colorBackground": {
+    "message": "背景"
+  },
+  "colorBubble": {
+    "message": "吹き出し"
+  },
+  "colorText": {
+    "message": "文字"
+  },
+  "shortcutHint": {
+    "message": "ショートカット Alt+Shift+N: 現在のサイトでオン/オフ"
+  },
+  "language": {
+    "message": "言語"
+  },
+  "languageAuto": {
+    "message": "自動 (ブラウザーの言語)"
+  },
+  "unavailable": {
+    "message": "このページでは使用できません"
+  },
+  "reset": {
+    "message": "リセット"
+  },
+  "close": {
+    "message": "閉じる"
+  },
+  "hue": {
+    "message": "色相"
+  }
+}

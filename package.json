@@ -3,7 +3,7 @@
   "version": "1.6.1",
   "description": "Browser extension for reading manhwa/webtoons at night: dark gutters and speech bubbles, artwork untouched",
   "scripts": {
-    "test": "node --test test/processor.test.js",
+    "test": "node --test test/processor.test.js test/locales.test.js",
     "test:e2e": "node --test --test-concurrency=1 test/e2e.test.js",
     "test:all": "npm test && npm run test:e2e",
     "build": "node scripts/build.js",

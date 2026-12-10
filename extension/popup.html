@@ -1,50 +1,78 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<style>
-  :root { color-scheme: dark; }
-  body { margin: 0; width: 280px; font: 13px/1.4 system-ui, "Noto Sans Thai", sans-serif; background: #141418; color: #e6e6ea; }
-  header { padding: 14px 16px 10px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #26262c; }
-  header img { width: 22px; height: 22px; }
-  header b { font-size: 14px; }
-  .host { color: #8a8a96; font-size: 12px; margin-left: auto; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  main { padding: 12px 16px 14px; display: grid; gap: 12px; }
-  .big { display: flex; align-items: center; justify-content: space-between; font-weight: 600; }
-  label.row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .sw { position: relative; width: 36px; height: 20px; flex: none; }
-  .sw input { opacity: 0; width: 0; height: 0; }
-  .sw span { position: absolute; inset: 0; background: #33333b; border-radius: 20px; transition: .15s; cursor: pointer; }
-  .sw span::before { content: ""; position: absolute; width: 14px; height: 14px; left: 3px; top: 3px; background: #ccc; border-radius: 50%; transition: .15s; }
-  .sw input:checked + span { background: #7c6cf0; }
-  .sw input:checked + span::before { transform: translateX(16px); background: #fff; }
-  input[type=range] { width: 100%; accent-color: #7c6cf0; }
-  .colors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center; font-size: 11px; color: #9a9aa6; }
-  input[type=color] { width: 100%; height: 26px; border: 1px solid #33333b; background: none; border-radius: 6px; padding: 0; }
-  .hint { font-size: 11px; color: #7a7a86; }
-  hr { border: 0; border-top: 1px solid #26262c; margin: 0; }
-</style>
+<link rel="stylesheet" href="popup.css">
 </head>
-<body>
-<header><img src="icons/48.png" alt=""><b>Manhwa Night</b><span class="host" id="host"></span></header>
-<main>
-  <label class="row big">เปิดใช้บนเว็บนี้ <span class="sw"><input type="checkbox" id="site"><span></span></span></label>
-  <hr>
-  <div>
-    <label class="row">ความไวต่อสีขาว <span id="thv"></span></label>
-    <input type="range" id="threshold" min="200" max="250" step="1">
-    <div class="hint">ค่าต่ำ = จับสีขาวอมเทาได้มากขึ้น / ค่าสูง = จับเฉพาะขาวจริง</div>
+<body class="off">
+<div id="app">
+  <header>
+    <img src="icons/48.png" alt="">
+    <b>Manhwa Night</b>
+    <button class="pill lit" id="langBtn" type="button" aria-label="Language" data-i18n-label="language">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg>
+      <span id="langName">English</span>
+    </button>
+  </header>
+
+  <label class="glass lit hero" id="hero">
+    <i class="tint"></i>
+    <span class="hero-text">
+      <b data-i18n="enableSite">Enable on this site</b>
+      <small id="host"></small>
+      <small id="unavailable" data-i18n="unavailable" hidden>Not available on this page</small>
+    </span>
+    <span class="sw"><input type="checkbox" id="site"><span class="track"><span class="thumb"></span></span></span>
+  </label>
+
+  <section class="glass lit group">
+    <div class="block">
+      <div class="row-head"><span id="thLabel" data-i18n="whiteSensitivity">White sensitivity</span><output id="thv" for="threshold"></output></div>
+      <input type="range" class="slider" id="threshold" min="200" max="250" step="1" aria-labelledby="thLabel" aria-describedby="thHint">
+      <div class="hint" id="thHint" data-i18n="thresholdHint">Lower = also catches greyish white / Higher = only true white</div>
+    </div>
+    <label class="row"><span data-i18n="darkenBubbles">Darken speech bubbles</span><span class="sw"><input type="checkbox" id="bubbles"><span class="track"><span class="thumb"></span></span></span></label>
+    <label class="row"><span data-i18n="grayPages">B&amp;W manga: invert the whole page</span><span class="sw"><input type="checkbox" id="grayPages"><span class="track"><span class="thumb"></span></span></span></label>
+    <label class="row"><span data-i18n="pageBg">Darken the page background too</span><span class="sw"><input type="checkbox" id="pageBg"><span class="track"><span class="thumb"></span></span></span></label>
+  </section>
+
+  <section class="glass lit colors">
+    <div class="scene" id="scene" aria-hidden="true"><i class="art"></i><span class="bubble">Aa</span></div>
+    <div class="chips">
+      <button class="chip lit" type="button" data-color="darkColor"><i class="dot"></i><span data-i18n="colorBackground">Background</span><code></code></button>
+      <button class="chip lit" type="button" data-color="bubbleColor"><i class="dot"></i><span data-i18n="colorBubble">Bubbles</span><code></code></button>
+      <button class="chip lit" type="button" data-color="textColor"><i class="dot"></i><span data-i18n="colorText">Text</span><code></code></button>
+    </div>
+  </section>
+
+  <div class="hint foot" data-i18n="shortcutHint">Shortcut: Alt+Shift+N turns it on/off on the current site</div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet glass lit" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1" inert>
+  <div class="sheet-top" id="sheetTop">
+    <div class="grab"><i></i></div>
+    <div class="sheet-head">
+      <b id="sheetTitle"></b>
+      <button class="icon" id="sheetClose" type="button" aria-label="Close" data-i18n-label="close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
   </div>
-  <label class="row">ทำกล่องคำพูดให้มืด <span class="sw"><input type="checkbox" id="bubbles"><span></span></span></label>
-  <label class="row">มังงะขาวดำ: กลับสีทั้งหน้า <span class="sw"><input type="checkbox" id="grayPages"><span></span></span></label>
-  <label class="row">ทำพื้นหลังเว็บให้มืดด้วย <span class="sw"><input type="checkbox" id="pageBg"><span></span></span></label>
-  <div class="colors">
-    <div><input type="color" id="darkColor"><br>พื้นหลัง</div>
-    <div><input type="color" id="bubbleColor"><br>กล่องคำพูด</div>
-    <div><input type="color" id="textColor"><br>ตัวอักษร</div>
+  <div id="picker" hidden>
+    <div class="sv" id="sv" tabindex="0" role="group" aria-labelledby="sheetTitle"><i class="sv-thumb"></i></div>
+    <input type="range" class="slider hue" id="hue" min="0" max="359" step="1" aria-label="Hue" data-i18n-label="hue">
+    <div class="hexrow">
+      <i class="swatch"></i>
+      <input type="text" id="hex" maxlength="7" spellcheck="false" autocomplete="off" aria-label="Hex">
+      <button class="pill lit" id="reset" type="button" data-i18n="reset">Reset</button>
+    </div>
+    <div class="presets" id="presets"></div>
   </div>
-  <div class="hint">คีย์ลัด Alt+Shift+N เปิด/ปิดบนเว็บปัจจุบัน</div>
-</main>
+  <div class="langs" id="langs" role="radiogroup" aria-labelledby="sheetTitle" hidden>
+    <button class="lang-opt lit" type="button" role="radio" data-lang=""><span data-i18n="languageAuto">Auto (browser language)</span></button>
+  </div>
+</div>
 <script src="popup.js"></script>
 </body>
 </html>

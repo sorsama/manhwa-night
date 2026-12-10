@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- **10 languages.** The popup, the extension's description and the shortcut's name are now in English, Thai, Korean, Japanese, Simplified and Traditional Chinese, Spanish, Brazilian Portuguese, Indonesian and French. The popup follows the browser's language, and has a list to pick another one. It was in Thai only before.
+- **New popup.** Frosted-glass cards in flat colors whose rim lights up next to the pointer, controls that sink while held, and switches that can be dragged as well as tapped. The colors have their own picker (color area, hue, hex field, six presets and Reset per color) next to a small sample of a page that shows the three colors together. The language list and the picker open as a sheet that can be dragged down to close.
+- The main switch is now off and marked "Not available on this page" on browser pages such as `chrome://extensions`, where the extension cannot run. It used to offer to enable a "site" there.
+
 ## 1.6.1
 
 - **Bubbles with a soft drop shadow on a white page.** The shadows made most of the page's edge a gradient, so the page was taken for haze and stayed white while its bubbles turned dark. A white page that reaches all four image edges now counts the soft edges next to a recognised bubble as its shadow, and becomes a gutter. Soft edges with no bubble beside them (haze, glow, glare) still protect the area.

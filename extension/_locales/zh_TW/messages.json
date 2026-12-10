@@ -1,0 +1,56 @@
+{
+  "extDescription": {
+    "message": "將韓漫/條漫圖片中的白色留白與對話框變暗，適合夜間閱讀，且不改變畫面本身的顏色。"
+  },
+  "cmdToggle": {
+    "message": "在此網站上開啟/關閉 Manhwa Night"
+  },
+  "enableSite": {
+    "message": "在此網站上啟用"
+  },
+  "whiteSensitivity": {
+    "message": "白色靈敏度"
+  },
+  "thresholdHint": {
+    "message": "數值低 = 偏灰的白色也會被偵測 / 數值高 = 只偵測純白"
+  },
+  "darkenBubbles": {
+    "message": "將對話框變暗"
+  },
+  "grayPages": {
+    "message": "黑白漫畫：整頁反轉顏色"
+  },
+  "pageBg": {
+    "message": "同時將網頁背景變暗"
+  },
+  "colorBackground": {
+    "message": "背景"
+  },
+  "colorBubble": {
+    "message": "對話框"
+  },
+  "colorText": {
+    "message": "文字"
+  },
+  "shortcutHint": {
+    "message": "快速鍵 Alt+Shift+N：在目前網站上開啟/關閉"
+  },
+  "language": {
+    "message": "語言"
+  },
+  "languageAuto": {
+    "message": "自動（瀏覽器語言）"
+  },
+  "unavailable": {
+    "message": "此頁面無法使用"
+  },
+  "reset": {
+    "message": "重設"
+  },
+  "close": {
+    "message": "關閉"
+  },
+  "hue": {
+    "message": "色相"
+  }
+}
