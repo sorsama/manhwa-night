@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **Bubbles with a soft drop shadow on a white page.** The shadows made most of the page's edge a gradient, so the page was taken for haze and stayed white while its bubbles turned dark. A white page that reaches all four image edges now counts the soft edges next to a recognised bubble as its shadow, and becomes a gutter. Soft edges with no bubble beside them (haze, glow, glare) still protect the area.
+- The soft blend at a gutter's edge now also fades out as the tint grows, so a cream shadow or a white-to-color fade no longer ends in a hard cut where the tint passes the limit.
+
 ## 1.6.0
 
 - **B&W manga pages**: pages with no color and screentone are detected and inverted as a whole. They can be switched off in the popup ("มังงะขาวดำ: กลับสีทั้งหน้า").

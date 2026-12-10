@@ -429,3 +429,93 @@ test('narration on the gutter between two close panels is gutter text, not an op
   assert.deepEqual(px(c, 400, 312), DARK, 'gutter around the text stays the gutter color');
   assert.ok(lum(px(c, 232, 328)) > 200, 'text inverted');
 });
+
+// ---------- bubbles with a soft drop shadow on a white page ----------
+
+// soft shadow around an ellipse: full strength on the ellipse, fading to nothing `spread` px further out
+function shadow(c, cx, cy, rx, ry, spread, rgb) {
+  const ox = rx + spread, oy = ry + spread;
+  for (let y = Math.max(0, Math.floor(cy - oy)); y <= Math.min(c.h - 1, cy + oy); y++) for (let x = Math.max(0, Math.floor(cx - ox)); x <= Math.min(c.w - 1, cx + ox); x++) {
+    const vi = Math.hypot((x - cx) / rx, (y - cy) / ry), vo = Math.hypot((x - cx) / ox, (y - cy) / oy);
+    if (vo >= 1) continue;
+    const a = vi <= 1 ? 1 : 1 - (vi - 1) / (vi - vo), p = (y * c.w + x) * 4;
+    for (let ch = 0; ch < 3; ch++) c.d[p + ch] = Math.round(c.d[p + ch] + (rgb[ch] - c.d[p + ch]) * a);
+  }
+}
+const CREAM = [244, 226, 178], GOLD = [212, 175, 55];
+const SHADOW_BUBBLES = [[250, 220, 170, 105], [540, 560, 180, 110], [270, 880, 165, 100]];
+// gold-outlined bubble whose cream shadow falls down and to the right
+function shadowBubble(c, cx, cy, rx, ry, lines = 3) {
+  shadow(c, cx + 8, cy + 12, rx, ry, 28, CREAM);
+  ellipse(c, cx, cy, rx, ry, GOLD);
+  ellipse(c, cx, cy, rx - 3, ry - 3, [255, 255, 255]);
+  for (let line = 0; line < lines; line++) text(c, cx - 95, cy - 40 + line * 30, 8, 18);
+}
+// a white page reaching all four image edges, three such bubbles, a small art panel cut by the bottom edge
+function shadowPage() {
+  const c = canvas(800, 1282);
+  for (const b of SHADOW_BUBBLES) shadowBubble(c, ...b);
+  rect(c, 480, 1080, 760, 1282, [0, 0, 0]); rect(c, 483, 1083, 757, 1282, [90, 140, 200]);
+  return c;
+}
+
+test('white page around bubbles with a soft drop shadow is a gutter', () => {
+  const c = shadowPage(), before = shadowPage();
+  const r = run(c);
+  assert.equal(r.bubbles, 3);
+  assert.equal(r.gutters, 1);
+  for (const [x, y] of [[5, 5], [795, 5], [5, 1277], [795, 1277], [650, 300], [100, 1100]]) assert.deepEqual(px(c, x, y), DARK, `page at ${x},${y}`);
+  for (const [cx, cy, , ry] of SHADOW_BUBBLES) assert.deepEqual(px(c, cx, cy - ry + 20), BUB, 'bubble interior');
+  assert.ok(lum(px(c, 157, 189)) > 200, 'bubble text inverted');
+  // artwork: the panel, the gold outline and the deep part of the shadow keep their exact pixels
+  for (const [x, y] of [[600, 1200], [250, 324], [250, 330], [425, 232]]) assert.deepEqual(px(c, x, y), px(before, x, y), `art pixel ${x},${y}`);
+  assert.deepEqual(px(before, 250, 324), GOLD);
+  assert.deepEqual(px(before, 250, 330), CREAM);
+});
+
+test('a soft drop shadow fades into the dark page without a hard cut', () => {
+  const c = shadowPage();
+  run(c);
+  const L = y => lum(px(c, 250, y));
+  assert.deepEqual(px(c, 250, 420), DARK);
+  // straight down from the first bubble: outline at 325, shadow until 365, then page
+  for (let y = 327; y < 420; y++) assert.ok(Math.abs(L(y + 1) - L(y)) <= 64, `jump at row ${y}: ${L(y)} -> ${L(y + 1)}`);
+});
+
+test('one bubble on the page is not recognised: the page still turns dark', () => {
+  const c = canvas(800, 1282);
+  SHADOW_BUBBLES.forEach((b, i) => shadowBubble(c, ...b, i < 2 ? 3 : 0));   // the third has no text: not a bubble
+  const r = run(c);
+  assert.equal(r.bubbles, 2);
+  assert.equal(r.gutters, 1);
+  assert.deepEqual(px(c, 5, 5), DARK);
+  assert.deepEqual(px(c, 270, 880), [255, 255, 255], 'the empty oval is left alone');
+});
+
+// ---------- ...and what must stay protected: the same soft edges with no bubble to cast them ----------
+
+test('soft-edged cream shapes on a white page without any bubble are left alone', () => {
+  const c = canvas(800, 1282);
+  for (const [cx, cy, rx, ry] of SHADOW_BUBBLES) shadow(c, cx, cy, rx, ry, 20, CREAM);   // glow / haze, nothing in it
+  const copy = c.d.slice(), dbg = {};
+  assert.equal(run(c, { debug: dbg }).changed, false);
+  assert.deepEqual(c.d, copy);
+  assert.equal(dbg.shadows.length, 1, 'the page was considered');
+  assert.equal(dbg.shadows[0].ok, false);
+});
+
+test('soft edges far from the bubbles are not excused as their shadow: the page stays white', () => {
+  const c = canvas(800, 1282);
+  ellipse(c, 400, 160, 130, 80, [0, 0, 0]); ellipse(c, 400, 160, 127, 77, [255, 255, 255]);   // one plain bubble, no shadow
+  for (let line = 0; line < 2; line++) text(c, 305, 135 + line * 30, 8, 18);
+  for (const [cx, cy, rx, ry] of [[250, 520, 170, 105], [540, 860, 180, 110], [270, 1130, 165, 90]]) shadow(c, cx, cy, rx, ry, 20, CREAM);
+  const dbg = {};
+  const r = run(c, { debug: dbg });
+  assert.equal(r.gutters, 0);
+  assert.equal(r.bubbles, 1);
+  assert.equal(dbg.shadows[0].ok, false, 'the page was considered and turned down');
+  assert.deepEqual(px(c, 5, 5), [255, 255, 255], 'page');
+  assert.deepEqual(px(c, 400, 100), BUB, 'bubble');
+  assert.deepEqual(px(c, 250, 520), CREAM, 'haze');
+  assert.deepEqual(px(c, 250, 700), [255, 255, 255], 'page next to the haze');
+});

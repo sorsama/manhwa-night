@@ -14,7 +14,7 @@ Please do not attach whole chapters. A cropped panel is enough.
 
 ## Workflow for processor changes
 
-1. **Reproduce in Node.** `processPixels(rgbaData, width, height, options)` runs the same in Node as in the browser. `options.debug = {}` fills in what the processor decided per white area (`comps`: type, flatness, text lines, shape and doubt scores) and per open bubble (`open`).
+1. **Reproduce in Node.** `processPixels(rgbaData, width, height, options)` runs the same in Node as in the browser. `options.debug = {}` fills in what the processor decided per white area (`comps`: type, flatness, text lines, shape and doubt scores), per open bubble (`open`) and per soft-edged page checked for bubble shadows (`shadows`).
 2. **Write a failing synthetic test** in `test/processor.test.js`. Draw the case with the small raster helpers there (`canvas`, `rect`, `ellipse`, `text`). Do not commit real artwork.
 3. **Fix it**, then run `npm test`.
 4. **Check that nothing else moved.** Run the eval set before and after your change:
@@ -33,7 +33,7 @@ Please do not attach whole chapters. A cropped panel is enough.
 
 - **Never change an artwork pixel.** Only white areas typed as gutter or bubble, the text on them, and anti-aliasing at their edges may change. When unsure, leave the pixel alone: a white bubble left white is a smaller problem than a face turned dark.
 - **No dependencies.** The same file runs in a page, a worker, a Gecko background page and Node.
-- **Keep hot loops in small functions.** V8 does not optimise very large functions well, so the per-pixel passes live in their own helpers (`classify`, `labelWhite`, `panelWalls`, `neckSplit`, `compStats`, `findGlyphs`).
+- **Keep hot loops in small functions.** V8 does not optimise very large functions well, so the per-pixel passes live in their own helpers (`classify`, `labelWhite`, `panelWalls`, `neckSplit`, `compStats`, `findGlyphs`, `shadowEdges`).
 
 ## Pull requests
 

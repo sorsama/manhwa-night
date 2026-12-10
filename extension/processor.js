@@ -30,12 +30,17 @@ function manhwaNightFactory(g) {
   function processPixels(data, w, h, opts) {
     const o = Object.assign({}, DEFAULTS, opts || {});
     if (o.grayPages && isLineArtPage(data, w, h)) { invertPage(data, w, h, o); return { changed: true, inverted: true, gutters: 0, bubbles: 0, glyphs: 0 }; }
-    const first = core(data, w, h, o, null);
-    if (!first.retryMask) return first;
-    // open bubbles found: analyse again with them carved out, then paint them
-    const second = core(data, w, h, o, first.retryMask);
-    renderBubbleMask(data, w, h, o, first.retryMask);
-    return Object.assign(second, { changed: true, openBubbles: first.openBubbles });
+    // core() writes nothing when it asks for another pass
+    let mask = null, open = 0, shadows = true, res;
+    for (;;) {
+      res = core(data, w, h, o, mask, shadows);
+      if (res.noShadow) shadows = false;                                         // soft-edged page not explained by bubble shadows: analyse again without it
+      else if (res.retryMask) { mask = res.retryMask; open = res.openBubbles; }  // open bubbles found: analyse again with them carved out, then paint them
+      else break;
+    }
+    if (!mask) return res;
+    renderBubbleMask(data, w, h, o, mask);
+    return Object.assign(res, { changed: true, openBubbles: open });
   }
 
   // A black & white manga page: no color at all, mostly paper white, and its mid-grays are screentone
@@ -170,7 +175,7 @@ function manhwaNightFactory(g) {
   }
 
   // ---- per white area: flatness, edge hardness, what lies just outside, row solidity
-  function compStats(data, cls, lab, w, h, T, nW) {
+  function compStats(data, cls, lab, w, h, T, nW, softB) {
     const N = w * h;
     const wSumL = new Float64Array(nW + 1), wSumL2 = new Float64Array(nW + 1), wBound = new Int32Array(nW + 1), wHard = new Int32Array(nW + 1);
     const wColEdge = new Int32Array(nW + 1);   // boundary pixels whose outside is colored (art), not ink
@@ -207,7 +212,7 @@ function manhwaNightFactory(g) {
           break;
         }
       }
-      if (hard) wHard[l]++;
+      if (hard) wHard[l]++; else if (softB !== null) softB[i] = 1;
     }
     for (let k = 1; k <= nW; k++) if (rowOf[k] >= 0) wSpan[k] += rMax[k] - rMin[k] + 1;
     return { wSumL, wSumL2, wBound, wHard, wColEdge, wEdgeL, wEdgeL2, wEdgeS, wSpan };
@@ -438,7 +443,36 @@ function manhwaNightFactory(g) {
     return nW;
   }
 
-  function core(data, w, h, o, mask) {
+  // ---- drop shadows (section 4s of core): a bubble floating on the page casts a soft shadow, so the page's
+  // edge there is a gradient, like haze. Counts, per page area in `pend`, its soft boundary pixels that lie
+  // within a short distance of a bubble (chessboard distance, so a shadow falling diagonally is reached too).
+  function shadowEdges(lab, type, pend, softB, mask, q, w, h, nW) {
+    const N = w * h, D = Math.min(250, Math.max(24, Math.round(w * 0.06)));
+    const near = new Int32Array(nW + 1), dist = new Uint8Array(N);   // dist: 0 = not reached, else distance + 1
+    let tail = 0;
+    for (let i = 0; i < N; i++) {
+      const l = lab[i];
+      if ((l > 0 && type[l] === T_BUBBLE) || (mask !== null && mask[i] !== 0)) { dist[i] = 1; q[tail++] = i; }
+    }
+    for (let head = 0; head < tail; head++) {
+      const i = q[head], d = dist[i] + 1;
+      if (d > D + 1) break;                                           // breadth first: every later pixel is further away
+      const y = (i / w) | 0, x = i - y * w;
+      for (let dy = -1; dy <= 1; dy++) {
+        const yy = y + dy;
+        if (yy < 0 || yy >= h) continue;
+        for (let dx = -1; dx <= 1; dx++) {
+          const xx = x + dx, j = yy * w + xx;
+          if (xx < 0 || xx >= w || dist[j]) continue;
+          dist[j] = d; q[tail++] = j;
+        }
+      }
+    }
+    if (tail) for (let i = 0; i < N; i++) if (softB[i] && dist[i] && pend[lab[i]]) near[lab[i]]++;
+    return near;
+  }
+
+  function core(data, w, h, o, mask, shadows) {
     const N = w * h;
     if (o.prof) o.prof.mark('start');
     const T = o.threshold, S = o.satTol;
@@ -474,7 +508,15 @@ function manhwaNightFactory(g) {
     // shape stats per white area: flatness (mean luminance) and edge hardness
     // (share of boundary pixels whose outside neighbour is clearly darker or colored).
     // Real gutters/bubbles are flat pure white with hard edges; skin, clouds and haze fade softly.
-    const st = compStats(data, cls, lab, w, h, T, nW);
+    const m = Math.max(2, Math.round(w * 0.01));
+    // a white page that reaches all four image edges may get its soft edges excused as bubble shadows (4s):
+    // remember which of its boundary pixels are soft
+    let softB = null;
+    if (shadows && o.bubbles) for (let k = 1; k <= nW && !softB; k++) {
+      const b = wBox[k];
+      if (wArea[k] >= minBubble && b[0] <= m && b[2] >= w - 1 - m && b[1] <= m && b[3] >= h - 1 - m) softB = new Uint8Array(N);
+    }
+    const st = compStats(data, cls, lab, w, h, T, nW, softB);
     const wSumL = st.wSumL, wSumL2 = st.wSumL2, wBound = st.wBound, wHard = st.wHard, wColEdge = st.wColEdge,
       wEdgeL = st.wEdgeL, wEdgeL2 = st.wEdgeL2, wEdgeS = st.wEdgeS, wSpan = st.wSpan;
     if (o.debug) o.debug.comps = [];
@@ -483,7 +525,8 @@ function manhwaNightFactory(g) {
     const type = new Uint8Array(nW + 1);
     const cand = new Uint8Array(nW + 1);
     let anyCand = false;
-    const m = Math.max(2, Math.round(w * 0.01));
+    const pend = softB ? new Uint8Array(nW + 1) : null;   // gutters on probation until 4s
+    let anyPend = false;
     const flatMin = Math.max(T, 249);
     for (let k = 1; k <= nW; k++) {
       // printed white (flat, hard-edged) only: protects pale skin, clouds, haze, glare, speed lines
@@ -495,6 +538,9 @@ function manhwaNightFactory(g) {
       if (wArea[k] < minBubble) continue;
       const sol = wArea[k] / Math.max(1, wSpan[k]);
       if (!flat) {
+        // the page itself (all four image edges, printed white and perfectly uniform) with too many soft edges:
+        // a gutter for now, and only if those soft edges turn out to be the drop shadows of bubbles (4s)
+        if (pend && edges === 4 && mean >= flatMin && varL <= 2.25) { type[k] = T_GUTTER; cand[k] = 1; pend[k] = 1; anyPend = anyCand = true; continue; }
         // tinted / glowing / soft-edged bubbles: only with a line of text near the middle (checked later)
         if (o.bubbles && edges < 2 && mean >= T + 5 && varL <= 49 && sol >= 0.8 && wArea[k] <= 0.25 * N) { cand[k] = 2; anyCand = true; }
         continue;
@@ -714,6 +760,20 @@ function manhwaNightFactory(g) {
           gU[k] && (cutX || cutY || Math.abs((gU[k][0] + gU[k][2]) / 2 - (bx[0] + bx[2]) / 2) <= 0.2 * (bx[2] - bx[0] + 1)) &&
           (cutX || cutY || Math.abs((gU[k][1] + gU[k][3]) / 2 - (bx[1] + bx[3]) / 2) <= 0.2 * (bx[3] - bx[1] + 1)));   // its mark sits in the middle  // tiny "..." / "!" bubble (a pupil is far bigger)
       if (ok) { type[k] = T_BUBBLE; nBub++; }
+    }
+    if (o.prof) o.prof.mark('4s');
+    // ---- 4s. drop shadows: a page area on probation stays a gutter when its hard edges plus the soft edges
+    // next to a bubble make up the share any gutter needs. Soft edges next to nothing but art are haze or
+    // glare: the page is then left alone, by analysing once more without the probation.
+    if (anyPend) {
+      const near = shadowEdges(lab, type, pend, softB, mask, q, w, h, nW);
+      let ok = true;
+      for (let k = 1; k <= nW; k++) {
+        if (!pend[k]) continue;
+        if (wHard[k] + near[k] < 0.6 * wBound[k]) ok = false;
+        if (o.debug) (o.debug.shadows = o.debug.shadows || []).push({ box: wBox[k], hard: +(wHard[k] / Math.max(1, wBound[k])).toFixed(2), near: +(near[k] / Math.max(1, wBound[k])).toFixed(2), ok: wHard[k] + near[k] >= 0.6 * wBound[k] });
+      }
+      if (!ok) return { changed: false, gutters: 0, bubbles: 0, glyphs: 0, noShadow: true };
     }
     if (o.debug) { for (const c of o.debug.comps) c.type = type[c.k]; o.debug.lab = lab; o.debug.typeArr = type; o.debug.gOuter = gOuter; o.debug.gOuterRaw = gOuterRaw; o.debug.wNb = wNb; o.debug.wAnyG = wAnyG; o.debug.gBox = gBox; o.debug.cand = cand; o.debug.tBox = tBox; }
     if (!nGut && !nBub) return none;
@@ -1028,14 +1088,17 @@ function manhwaNightFactory(g) {
       if (cls[i] !== 0) continue;
       const r = data[p], gg = data[p + 1], b = data[p + 2];
       const ib = nBub ? inBub[i] : 0;
+      const mx = r > gg ? (r > b ? r : b) : (gg > b ? gg : b);
+      const mn = r < gg ? (r < b ? r : b) : (gg < b ? gg : b);
       if (nGut && soft[i] && !nearType(i)) {
         const L0 = (r * 77 + gg * 150 + b * 29) >> 8;
-        const k = Math.min(1, (L0 - lo) / BAND);
+        let k = Math.min(1, (L0 - lo) / BAND);
+        // the blend also fades out as the tint grows (a cream shadow, white turning into sky), reaching
+        // nothing where the soft band ends: no cut between a darkened pixel and an untouched one
+        if (S > 0 && mx - mn > 1.4 * S) k *= (2 * S - (mx - mn)) / (0.6 * S);
         data[p] = r + (dark[0] - r) * k; data[p + 1] = gg + (dark[1] - gg) * k; data[p + 2] = b + (dark[2] - b) * k;
         continue;
       }
-      const mx = r > gg ? (r > b ? r : b) : (gg > b ? gg : b);
-      const mn = r < gg ? (r < b ? r : b) : (gg < b ? gg : b);
       const L = (r * 77 + gg * 150 + b * 29) >> 8;
       if (l < BIG || ib) {
         const g2 = l < BIG ? -l - 1 : 0;
