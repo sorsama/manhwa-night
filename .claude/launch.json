@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "popup-preview",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["C:/Users/user/AppData/Local/Temp/claude/s/511312654955/scratchpad/popup_preview.py", "D:/LAB/manhwa-night/extension"],
+      "port": 8765
+    }
+  ]
+}
