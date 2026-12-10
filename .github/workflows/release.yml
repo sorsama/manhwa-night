@@ -1,0 +1,117 @@
+name: Release
+# Push a tag like v1.6.1 (made by `npm version`) to test, build, create a GitHub release,
+# and submit the new version to the Chrome Web Store and to addons.mozilla.org.
+# A store whose secrets are not set is skipped. See RELEASING.md.
+on:
+  push:
+    tags: ['v*']
+
+concurrency: release-${{ github.ref }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Tag matches package.json and manifest.json
+        run: node scripts/sync-version.js --check "${GITHUB_REF_NAME#v}"
+      - run: npm test
+      - run: npm run lint:firefox
+      - name: E2E (Chrome)
+        run: npm run test:e2e
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  github-release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v h="## $version" '$0 == h { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md > notes.md
+          cp dist/manhwa-night-chrome.zip "manhwa-night-$version-chrome.zip"
+          cp dist/manhwa-night-firefox.xpi "manhwa-night-$version-firefox-unsigned.xpi"
+          gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file notes.md --verify-tag \
+            "manhwa-night-$version-chrome.zip" "manhwa-night-$version-firefox-unsigned.xpi"
+
+  chrome-web-store:
+    needs: build
+    runs-on: ubuntu-latest
+    env:
+      CWS_PUBLISHER_ID: ${{ secrets.CWS_PUBLISHER_ID }}
+      CWS_EXTENSION_ID: ${{ secrets.CWS_EXTENSION_ID }}
+      CWS_SERVICE_ACCOUNT_JSON: ${{ secrets.CWS_SERVICE_ACCOUNT_JSON }}
+      CWS_CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
+      CWS_CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
+      CWS_REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
+    steps:
+      - id: secrets
+        run: |
+          if [ -n "$CWS_EXTENSION_ID" ]; then echo "set=true" >> "$GITHUB_OUTPUT"
+          else echo "::notice::Chrome Web Store secrets are not set; skipped."; fi
+      - uses: actions/checkout@v4
+        if: steps.secrets.outputs.set
+      - uses: actions/setup-node@v4
+        if: steps.secrets.outputs.set
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        if: steps.secrets.outputs.set
+        with:
+          name: dist
+          path: dist
+      - name: Upload and submit for review
+        if: steps.secrets.outputs.set
+        run: node scripts/cws-publish.js dist/manhwa-night-chrome.zip
+
+  firefox-add-ons:
+    needs: build
+    runs-on: ubuntu-latest
+    env:
+      WEB_EXT_API_KEY: ${{ secrets.AMO_JWT_ISSUER }}
+      WEB_EXT_API_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+    steps:
+      - id: secrets
+        run: |
+          if [ -n "$WEB_EXT_API_KEY" ]; then echo "set=true" >> "$GITHUB_OUTPUT"
+          else echo "::notice::addons.mozilla.org secrets are not set; skipped."; fi
+      - uses: actions/checkout@v4
+        if: steps.secrets.outputs.set
+      - uses: actions/setup-node@v4
+        if: steps.secrets.outputs.set
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+        if: steps.secrets.outputs.set
+      - uses: actions/download-artifact@v4
+        if: steps.secrets.outputs.set
+        with:
+          name: dist
+          path: dist
+      - name: Submit to addons.mozilla.org (listed)
+        if: steps.secrets.outputs.set
+        # --approval-timeout 0: submit and exit; Mozilla reviews and publishes on its own schedule
+        run: >
+          npx web-ext sign --source-dir dist/firefox --channel listed
+          --amo-metadata amo-metadata.json --approval-timeout 0 --artifacts-dir dist/signed

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; width: 280px; font: 13px/1.4 system-ui, "Noto Sans Thai", sans-serif; background: #141418; color: #e6e6ea; }
+  header { padding: 14px 16px 10px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #26262c; }
+  header img { width: 22px; height: 22px; }
+  header b { font-size: 14px; }
+  .host { color: #8a8a96; font-size: 12px; margin-left: auto; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  main { padding: 12px 16px 14px; display: grid; gap: 12px; }
+  .big { display: flex; align-items: center; justify-content: space-between; font-weight: 600; }
+  label.row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .sw { position: relative; width: 36px; height: 20px; flex: none; }
+  .sw input { opacity: 0; width: 0; height: 0; }
+  .sw span { position: absolute; inset: 0; background: #33333b; border-radius: 20px; transition: .15s; cursor: pointer; }
+  .sw span::before { content: ""; position: absolute; width: 14px; height: 14px; left: 3px; top: 3px; background: #ccc; border-radius: 50%; transition: .15s; }
+  .sw input:checked + span { background: #7c6cf0; }
+  .sw input:checked + span::before { transform: translateX(16px); background: #fff; }
+  input[type=range] { width: 100%; accent-color: #7c6cf0; }
+  .colors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center; font-size: 11px; color: #9a9aa6; }
+  input[type=color] { width: 100%; height: 26px; border: 1px solid #33333b; background: none; border-radius: 6px; padding: 0; }
+  .hint { font-size: 11px; color: #7a7a86; }
+  hr { border: 0; border-top: 1px solid #26262c; margin: 0; }
+</style>
+</head>
+<body>
+<header><img src="icons/48.png" alt=""><b>Manhwa Night</b><span class="host" id="host"></span></header>
+<main>
+  <label class="row big">เปิดใช้บนเว็บนี้ <span class="sw"><input type="checkbox" id="site"><span></span></span></label>
+  <hr>
+  <div>
+    <label class="row">ความไวต่อสีขาว <span id="thv"></span></label>
+    <input type="range" id="threshold" min="200" max="250" step="1">
+    <div class="hint">ค่าต่ำ = จับสีขาวอมเทาได้มากขึ้น / ค่าสูง = จับเฉพาะขาวจริง</div>
+  </div>
+  <label class="row">ทำกล่องคำพูดให้มืด <span class="sw"><input type="checkbox" id="bubbles"><span></span></span></label>
+  <label class="row">มังงะขาวดำ: กลับสีทั้งหน้า <span class="sw"><input type="checkbox" id="grayPages"><span></span></span></label>
+  <label class="row">ทำพื้นหลังเว็บให้มืดด้วย <span class="sw"><input type="checkbox" id="pageBg"><span></span></span></label>
+  <div class="colors">
+    <div><input type="color" id="darkColor"><br>พื้นหลัง</div>
+    <div><input type="color" id="bubbleColor"><br>กล่องคำพูด</div>
+    <div><input type="color" id="textColor"><br>ตัวอักษร</div>
+  </div>
+  <div class="hint">คีย์ลัด Alt+Shift+N เปิด/ปิดบนเว็บปัจจุบัน</div>
+</main>
+<script src="popup.js"></script>
+</body>
+</html>

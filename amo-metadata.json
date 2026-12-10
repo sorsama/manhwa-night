@@ -1,0 +1,11 @@
+{
+  "summary": {
+    "en-US": "Turns white gutters and speech bubbles in manhwa/webtoon images dark for night reading, without changing the artwork's colors."
+  },
+  "categories": [
+    "appearance"
+  ],
+  "version": {
+    "license": "MIT"
+  }
+}

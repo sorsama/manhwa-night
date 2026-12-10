@@ -1,0 +1,37 @@
+{
+  "name": "manhwa-night",
+  "version": "1.6.0",
+  "description": "Browser extension for reading manhwa/webtoons at night: dark gutters and speech bubbles, artwork untouched",
+  "scripts": {
+    "test": "node --test test/processor.test.js",
+    "test:e2e": "node --test --test-concurrency=1 test/e2e.test.js",
+    "test:all": "npm test && npm run test:e2e",
+    "build": "node scripts/build.js",
+    "version": "node scripts/sync-version.js && git add extension/manifest.json",
+    "publish:chrome": "node scripts/cws-publish.js",
+    "lint:firefox": "npm run build && web-ext lint --source-dir dist/firefox",
+    "sign:firefox": "npm run build && web-ext sign --source-dir dist/firefox --channel unlisted --artifacts-dir dist",
+    "eval:fetch": "node tools/eval/fetch-gt.js eval-data",
+    "eval": "node tools/eval/run.js eval-data/list.txt eval-runs/latest"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.2",
+    "sharp": "^0.35.6",
+    "web-ext": "^8.0.0"
+  },
+  "license": "MIT",
+  "keywords": [
+    "manhwa",
+    "webtoon",
+    "manga",
+    "dark-mode",
+    "night-mode",
+    "browser-extension",
+    "chrome-extension",
+    "firefox-addon"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sorsama/manhwa-night"
+  }
+}
