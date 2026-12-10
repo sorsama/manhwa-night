@@ -20,6 +20,34 @@
   "grayPages": {
     "message": "흑백 만화: 페이지 전체 반전"
   },
+  "panelBox": {
+    "message": "컷 보호 상자",
+    "description": "Popup: label of the three-way choice for protection boxes around panels (a box keeps the white inside a panel from turning dark)."
+  },
+  "panelBoxOff": {
+    "message": "끔",
+    "description": "Popup: protection box choice, off. One short word."
+  },
+  "panelBoxAuto": {
+    "message": "자동",
+    "description": "Popup: protection box choice, automatic. One short word."
+  },
+  "panelBoxAll": {
+    "message": "모든 컷",
+    "description": "Popup: protection box choice, every panel. Keep it short."
+  },
+  "panelBoxHintOff": {
+    "message": "페이지와 맞닿은 흰색은 컷 안으로 이어져도 모두 어둡게 합니다",
+    "description": "Popup: hint shown while the protection box is off."
+  },
+  "panelBoxHintAuto": {
+    "message": "페이지로 흐려지는 컷은 곧은 상자 안의 흰색을 그대로 둡니다",
+    "description": "Popup: hint shown while the protection box is on Auto."
+  },
+  "panelBoxHintAll": {
+    "message": "모든 컷이 곧은 상자 안의 흰색을 그대로 둡니다 (흰색이 더 남습니다)",
+    "description": "Popup: hint shown while the protection box is on for all panels."
+  },
   "pageBg": {
     "message": "웹페이지 배경도 어둡게 하기"
   },

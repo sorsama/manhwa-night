@@ -20,6 +20,34 @@
   "grayPages": {
     "message": "Mangá preto e branco: inverter a página inteira"
   },
+  "panelBox": {
+    "message": "Caixa de proteção dos quadros",
+    "description": "Popup: label of the three-way choice for protection boxes around panels (a box keeps the white inside a panel from turning dark)."
+  },
+  "panelBoxOff": {
+    "message": "Desligada",
+    "description": "Popup: protection box choice, off. One short word."
+  },
+  "panelBoxAuto": {
+    "message": "Auto",
+    "description": "Popup: protection box choice, automatic. One short word."
+  },
+  "panelBoxAll": {
+    "message": "Todos",
+    "description": "Popup: protection box choice, every panel. Keep it short."
+  },
+  "panelBoxHintOff": {
+    "message": "O branco que toca a página escurece, mesmo quando entra em um quadro",
+    "description": "Popup: hint shown while the protection box is off."
+  },
+  "panelBoxHintAuto": {
+    "message": "Quadros que se dissolvem na página mantêm o branco dentro de uma caixa reta",
+    "description": "Popup: hint shown while the protection box is on Auto."
+  },
+  "panelBoxHintAll": {
+    "message": "Todos os quadros mantêm o branco dentro de uma caixa reta (sobra mais branco)",
+    "description": "Popup: hint shown while the protection box is on for all panels."
+  },
   "pageBg": {
     "message": "Escurecer também o fundo da página"
   },

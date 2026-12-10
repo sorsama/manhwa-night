@@ -29,6 +29,7 @@ const pages = {
     <script>setTimeout(()=>{const i=document.getElementById('lazy');i.src=i.dataset.src},800)</script>
   </body>`,
   '/manga.html': `<!doctype html><body style="margin:0"><img id="manga" src="/f/manga.png" width="600"></body>`,
+  '/notch.html': `<!doctype html><body style="margin:0"><img id="notch" src="/f/notch.png" width="800"></body>`,
   '/csp.html': `<!doctype html><body><img id="same" src="/f/page.jpg" width="800"></body>`,
   '/strip.html': `<!doctype html><body style="margin:0">
     <img id="t1" src="/f/tall.jpg?1" width="800"><img id="t2" src="/f/tall.jpg?2" width="800"><img id="t3" src="/f/tall.jpg?3" width="800">
@@ -203,6 +204,29 @@ test('changing a setting reprocesses with the new colors', async () => {
     return x.getImageData(5, 5, 1, 1).data[0] === 0;
   }, null, { timeout: 8000, polling: 300 });
   await sw.evaluate(() => chrome.storage.sync.remove('darkColor'));
+  await page.close();
+});
+
+test('the protection box setting of the popup changes what is kept white', async () => {
+  // notch.png: a borderless blue panel with a wide white notch in its top edge, on a white page
+  const page = await ctx.newPage();
+  await page.goto(SITE + '/notch.html');
+  await waitProcessed(page, ['notch']);
+  const notchIs = (r, g, b) => page.waitForFunction(async rgb => {
+    const img = document.getElementById('notch');
+    if (!img.src.startsWith('blob:')) return false;
+    const bm = await createImageBitmap(await (await fetch(img.src)).blob());
+    const c = new OffscreenCanvas(bm.width, bm.height), x = c.getContext('2d');
+    x.drawImage(bm, 0, 0);
+    const page = x.getImageData(400, 200, 1, 1).data, notch = x.getImageData(400, 550, 1, 1).data;
+    return page[0] === 18 && notch[0] === rgb[0] && notch[1] === rgb[1] && notch[2] === rgb[2];
+  }, [r, g, b], { timeout: 8000, polling: 300 });
+  await notchIs(18, 18, 18);                                          // auto: the panel has hard edges, the page runs into the notch
+  await sw.evaluate(() => chrome.storage.sync.set({ panelBox: 'all' }));
+  await notchIs(255, 255, 255);                                       // all: the box of the panel keeps it
+  await sw.evaluate(() => chrome.storage.sync.set({ panelBox: 'off' }));
+  await notchIs(18, 18, 18);
+  await sw.evaluate(() => chrome.storage.sync.remove('panelBox'));
   await page.close();
 });
 

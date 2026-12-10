@@ -12,6 +12,7 @@
     threshold: 232,
     bubbles: true,
     grayPages: true,
+    panelBox: 'auto',
     pageBg: true,
     darkColor: '#121212',
     bubbleColor: '#26262c',

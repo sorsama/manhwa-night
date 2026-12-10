@@ -492,30 +492,278 @@ test('one bubble on the page is not recognised: the page still turns dark', () =
   assert.deepEqual(px(c, 270, 880), [255, 255, 255], 'the empty oval is left alone');
 });
 
-// ---------- ...and what must stay protected: the same soft edges with no bubble to cast them ----------
+// ---------- the bare page: blank bands of printed white from side to side, whatever fades into it ----------
 
-test('soft-edged cream shapes on a white page without any bubble are left alone', () => {
-  const c = canvas(800, 1282);
-  for (const [cx, cy, rx, ry] of SHADOW_BUBBLES) shadow(c, cx, cy, rx, ry, 20, CREAM);   // glow / haze, nothing in it
-  const copy = c.d.slice(), dbg = {};
-  assert.equal(run(c, { debug: dbg }).changed, false);
-  assert.deepEqual(c.d, copy);
-  assert.equal(dbg.shadows.length, 1, 'the page was considered');
-  assert.equal(dbg.shadows[0].ok, false);
+test('soft-edged cream shapes on a white page: the page turns dark, the shapes keep their color', () => {
+  const mk = () => { const c = canvas(800, 1282); for (const [cx, cy, rx, ry] of SHADOW_BUBBLES) shadow(c, cx, cy, rx, ry, 20, CREAM); return c; };
+  const c = mk(), before = mk();
+  const r = run(c);
+  assert.equal(r.gutters, 1);
+  assert.equal(r.bubbles, 0);
+  for (const [x, y] of [[5, 5], [795, 1277], [650, 300]]) assert.deepEqual(px(c, x, y), DARK, `page at ${x},${y}`);
+  for (const [cx, cy, , ry] of SHADOW_BUBBLES) {
+    assert.deepEqual(px(c, cx, cy), CREAM, 'the middle of a shape');
+    assert.deepEqual(px(c, cx, cy + ry - 5), px(before, cx, cy + ry - 5), 'a shape near its rim');
+  }
+  const L = y => lum(px(c, 250, y));
+  for (let y = 220; y < 420; y++) assert.ok(Math.abs(L(y + 1) - L(y)) <= 64, `jump at row ${y}: ${L(y)} -> ${L(y + 1)}`);
 });
 
-test('soft edges far from the bubbles are not excused as their shadow: the page stays white', () => {
+test('soft shapes far from the one bubble of a white page: page dark, bubble found, shapes kept', () => {
   const c = canvas(800, 1282);
   ellipse(c, 400, 160, 130, 80, [0, 0, 0]); ellipse(c, 400, 160, 127, 77, [255, 255, 255]);   // one plain bubble, no shadow
   for (let line = 0; line < 2; line++) text(c, 305, 135 + line * 30, 8, 18);
   for (const [cx, cy, rx, ry] of [[250, 520, 170, 105], [540, 860, 180, 110], [270, 1130, 165, 90]]) shadow(c, cx, cy, rx, ry, 20, CREAM);
-  const dbg = {};
-  const r = run(c, { debug: dbg });
-  assert.equal(r.gutters, 0);
+  const r = run(c);
+  assert.equal(r.gutters, 1);
   assert.equal(r.bubbles, 1);
-  assert.equal(dbg.shadows[0].ok, false, 'the page was considered and turned down');
-  assert.deepEqual(px(c, 5, 5), [255, 255, 255], 'page');
+  assert.deepEqual(px(c, 5, 5), DARK, 'page');
   assert.deepEqual(px(c, 400, 100), BUB, 'bubble');
   assert.deepEqual(px(c, 250, 520), CREAM, 'haze');
-  assert.deepEqual(px(c, 250, 700), [255, 255, 255], 'page next to the haze');
+  assert.deepEqual(px(c, 250, 700), DARK, 'page next to the haze');
+});
+
+test('soft haze running down the whole image leaves no blank band: nothing is touched', () => {
+  const c = canvas(800, 600);
+  for (let y = 0; y < 600; y++) for (let x = 300; x < 500; x++) {
+    const t = 1 - Math.abs(x - 400) / 100;
+    c.d.set([Math.round(255 - t * 120), Math.round(255 - t * 80), Math.round(255 - t * 30)], (y * 800 + x) * 4);
+  }
+  const copy = c.d.slice();
+  assert.equal(run(c).changed, false);
+  assert.deepEqual(c.d, copy);
+});
+
+test('the soft blend never climbs back up: a lighter middle inside a soft shape is kept', () => {
+  const mk = () => { const c = canvas(800, 1000); shadow(c, 400, 500, 250, 180, 30, CREAM); shadow(c, 400, 500, 120, 60, 80, [255, 255, 255]); return c; };
+  const c = mk(), before = mk();
+  run(c);
+  assert.deepEqual(px(c, 5, 5), DARK);
+  assert.notDeepEqual(px(c, 400, 705), px(before, 400, 705), 'the outer rim fades into the dark page');
+  for (const [x, y] of [[400, 500], [400, 620], [560, 500], [400, 560]]) assert.deepEqual(px(c, x, y), px(before, x, y), `inside the shape at ${x},${y}`);
+});
+
+// ---------- a panel drawn without a border still ends on a straight line ----------
+
+// sky-blue panel without a border on a white page
+function barePanel() {
+  const c = canvas(800, 1200);
+  rect(c, 100, 300, 700, 800, [90, 140, 200]);
+  return c;
+}
+
+test('white art touching the edge of a borderless panel is walled off from the page and stays white', () => {
+  const c = barePanel();
+  ellipse(c, 400, 300, 110, 90, [255, 255, 255]); rect(c, 0, 0, 800, 300, [255, 255, 255]);   // a cloud at the panel's top edge
+  const r = run(c);
+  assert.equal(r.gutters, 1);
+  for (const [x, y] of [[5, 5], [400, 250], [400, 1000], [50, 500]]) assert.deepEqual(px(c, x, y), DARK, `page at ${x},${y}`);
+  for (const [x, y] of [[400, 340], [400, 305], [320, 320]]) assert.deepEqual(px(c, x, y), [255, 255, 255], `cloud at ${x},${y}`);
+  assert.deepEqual(px(c, 200, 500), [90, 140, 200]);
+});
+
+test('a bubble standing on the edge of a borderless panel is still a bubble, with no white seam', () => {
+  const c = barePanel();
+  ellipse(c, 400, 370, 160, 100, [255, 255, 255]);                // no outline: its top opens into the page
+  for (let l = 0; l < 3; l++) text(c, 305, 320 + l * 30, 8, 18);
+  const r = run(c);
+  assert.equal(r.bubbles, 1);
+  assert.deepEqual(px(c, 400, 285), DARK, 'the part on the page');
+  for (let y = 300; y <= 304; y++) assert.ok(lum(px(c, 400, y)) < 60, `seam at row ${y}`);
+  assert.deepEqual(px(c, 400, 450), BUB, 'the part in the panel');
+  assert.ok(lum(px(c, 307, 325)) > 200, 'its text is inverted');
+});
+
+test('large lettering on the page is not taken for a panel edge: no white is left between the letters', () => {
+  // every letter of a line starts on the same straight line, like the top of a panel
+  const bigText = (c, x0, y, n) => {
+    for (let k = 0; k < n; k++) {
+      const x = x0 + k * 44;
+      rect(c, x, y, x + 36, y + 7, [0, 0, 0]);
+      if (k % 2) rect(c, x + 14, y, x + 22, y + 48, [0, 0, 0]);
+      else { rect(c, x, y, x + 8, y + 48, [0, 0, 0]); rect(c, x, y + 41, x + 36, y + 48, [0, 0, 0]); }
+    }
+  };
+  const mk = () => { const c = canvas(800, 1000); rect(c, 100, 500, 700, 900, [90, 140, 200]); bigText(c, 30, 200, 17); bigText(c, 52, 270, 16); return c; };
+  const c = mk(), before = mk();
+  run(c);
+  for (let y = 180; y < 340; y++) for (let x = 0; x < 800; x++) {
+    const ink = px(before, x, y)[0] === 0;
+    if (ink !== (lum(px(c, x, y)) > 200)) assert.fail(`${x},${y}: ${ink ? 'ink not inverted' : 'page left light'}`);
+  }
+});
+
+// ---------- content boxes: where the page ends softly in a panel, the panel's box keeps its white ----------
+
+// a panel as wide as the strip whose top fades into the page, with a blown-out white corridor opening onto the fade
+function fadingPanel(corridor = true) {
+  const c = canvas(800, 1400);
+  for (let y = 400; y < 520; y++) {
+    const t = (y - 400) / 120;
+    rect(c, 0, y, 800, y + 1, [Math.round(255 - 165 * t), Math.round(255 - 115 * t), Math.round(255 - 55 * t)]);
+  }
+  rect(c, 0, 520, 800, 1000, [90, 140, 200]);
+  if (corridor) rect(c, 340, 400, 460, 900, [255, 255, 255]);
+  return c;
+}
+
+test('a panel fading into the page: the page is cut along the box of the panel, white art in it stays white', () => {
+  const c = fadingPanel(), before = fadingPanel(), dbg = {};
+  const r = run(c, { debug: dbg });
+  assert.equal(r.changed, true);
+  for (const [x, y] of [[5, 5], [400, 200], [400, 1100], [795, 1395]]) assert.deepEqual(px(c, x, y), DARK, `page at ${x},${y}`);
+  assert.equal(dbg.boxes.length, 1);
+  const [x0, y0, x1, y1] = dbg.boxes[0];
+  assert.deepEqual([x0, x1, y1], [0, 799, 999]);
+  assert.ok(y0 > 400 && y0 < 440, 'the box starts where the fade leaves white');
+  for (const [x, y] of [[400, 450], [400, 700], [345, 895], [455, 600]]) assert.deepEqual(px(c, x, y), [255, 255, 255], `corridor at ${x},${y}`);
+  for (let y = 520; y < 1000; y += 7) for (let x = 3; x < 800; x += 7) assert.deepEqual(px(c, x, y), px(before, x, y), `art at ${x},${y}`);
+});
+
+test('panelBox off: the page runs into the fading panel as far as its white goes', () => {
+  const c = fadingPanel(), dbg = {};
+  run(c, { panelBox: 'off', debug: dbg });
+  assert.equal(dbg.boxes, undefined);
+  for (const [x, y] of [[400, 200], [400, 450], [400, 700]]) assert.deepEqual(px(c, x, y), DARK, `at ${x},${y}`);
+  assert.deepEqual(px(c, 100, 700), [90, 140, 200]);
+});
+
+// a hard-edged panel without a border, with a white notch in its top edge too wide to be a gap in that edge
+function notchedPanel() {
+  const c = canvas(800, 1400);
+  rect(c, 0, 400, 800, 1000, [90, 140, 200]);
+  rect(c, 200, 400, 600, 700, [255, 255, 255]);
+  return c;
+}
+
+test('panelBox all: a hard-edged panel keeps its white too; auto and off let the page in', () => {
+  for (const mode of ['auto', 'off']) {
+    const c = notchedPanel();
+    run(c, { panelBox: mode });
+    assert.deepEqual(px(c, 400, 550), DARK, mode);
+  }
+  const c = notchedPanel(), dbg = {};
+  run(c, { panelBox: 'all', debug: dbg });
+  assert.deepEqual(dbg.boxes, [[0, 400, 799, 999]]);
+  for (const [x, y] of [[400, 550], [205, 405], [595, 695]]) assert.deepEqual(px(c, x, y), [255, 255, 255], `notch at ${x},${y}`);
+  for (const [x, y] of [[400, 200], [400, 399], [400, 1000], [400, 1300]]) assert.deepEqual(px(c, x, y), DARK, `page at ${x},${y}`);
+  assert.deepEqual(px(c, 100, 700), [90, 140, 200]);
+});
+
+test('a caption standing on the edge of a borderless panel, over a wide white part of it, is still inverted', () => {
+  // the letters used to split the wide notch into narrow gaps, which were walled: black letters on a dark page
+  for (const mode of ['auto', 'all', 'off']) {
+    const c = notchedPanel();
+    text(c, 250, 389, 8, 20);
+    const r = run(c, { panelBox: mode });
+    assert.ok(r.glyphs > 500, `${mode}: the caption is text`);
+    assert.ok(lum(px(c, 252, 392)) > 150 && lum(px(c, 252, 405)) > 150, `${mode}: its letters are light`);
+    assert.deepEqual(px(c, 400, 200), DARK, mode);
+    assert.deepEqual(px(c, 230, 395), DARK, mode);
+    assert.deepEqual(px(c, 230, 405), DARK, `${mode}: no white behind the letters`);
+    assert.deepEqual(px(c, 100, 700), [90, 140, 200], mode);
+  }
+});
+
+test('panelBox all: bubbles and the text of the page are still found', () => {
+  const c = canvas(800, 1400);
+  rect(c, 0, 500, 800, 1100, [90, 140, 200]);
+  ellipse(c, 400, 800, 150, 90, [0, 0, 0]);
+  ellipse(c, 400, 800, 146, 86, [255, 255, 255]);
+  for (let line = 0; line < 3; line++) text(c, 334, 762 + line * 28, 6, 16);
+  text(c, 300, 200, 8, 18);   // narration on the bare page
+  const before = px(c, 300, 205);
+  const r = run(c, { panelBox: 'all', debug: {} });
+  assert.equal(r.bubbles, 1);
+  assert.deepEqual(px(c, 400, 875), BUB);
+  assert.deepEqual(px(c, 100, 300), DARK);
+  assert.ok(lum(px(c, 302, 205)) > 150 && lum(before) < 50, 'the narration is inverted');
+  assert.deepEqual(px(c, 100, 800), [90, 140, 200]);
+});
+
+// a panel that fades into the page above and below, with a white room in it behind a narrow door onto the page
+function roomBehindDoor() {
+  const c = canvas(800, 1400);
+  const fade = (y, t) => rect(c, 0, y, 800, y + 1, [Math.round(255 - 165 * t), Math.round(255 - 115 * t), Math.round(255 - 55 * t)]);
+  for (let y = 400; y < 520; y++) fade(y, (y - 400) / 120);
+  rect(c, 0, 520, 800, 1000, [90, 140, 200]);
+  for (let y = 1000; y < 1120; y++) fade(y, (1120 - y) / 120);
+  rect(c, 388, 400, 412, 560, [255, 255, 255]);   // the door, 24 px wide
+  rect(c, 300, 540, 500, 740, [255, 255, 255]);   // the room, 200 px wide
+  return c;
+}
+
+test('a soft-edged page does not pour through a narrow door into a wide white room (boxes off)', () => {
+  const c = roomBehindDoor();
+  const r = run(c, { panelBox: 'off' });
+  assert.equal(r.changed, true);
+  for (const [x, y] of [[400, 200], [5, 5], [400, 1300]]) assert.deepEqual(px(c, x, y), DARK, `page at ${x},${y}`);
+  for (const [x, y] of [[400, 640], [310, 730], [490, 550], [400, 500]]) assert.deepEqual(px(c, x, y), [255, 255, 255], `room at ${x},${y}`);
+  // without the opening it does: this is what the stage is for
+  const d = roomBehindDoor();
+  run(d, { panelBox: 'off', noOpen: true });
+  assert.deepEqual(px(d, 400, 640), DARK);
+});
+
+test('ink that fades out softly (a fuzzy outline, a shadow) does not make a box: the page around it is dark', () => {
+  const c = canvas(800, 1200);
+  shadow(c, 400, 600, 200, 150, 40, [0, 0, 0]);   // a black blot with a soft rim
+  const dbg = {};
+  run(c, { debug: dbg });
+  assert.equal((dbg.boxes || []).length, 0);
+  for (const [x, y] of [[5, 5], [400, 380], [130, 600], [400, 1000]]) assert.deepEqual(px(c, x, y), DARK, `page at ${x},${y}`);
+  assert.deepEqual(px(c, 400, 600), [0, 0, 0]);
+});
+
+// ---------- bubbles on light gray paper (a second pass around the gray tone of the page) ----------
+
+// black page, one art panel, and a light gray bubble with three lines of text
+function grayPage(tone = 230) {
+  const c = canvas(800, 1200, [0, 0, 0]);
+  rect(c, 100, 500, 700, 900, [90, 140, 200]);
+  ellipse(c, 400, 200, 200, 110, [40, 40, 40]); ellipse(c, 400, 200, 197, 107, [tone, tone, tone]);
+  for (let l = 0; l < 3; l++) text(c, 305, 160 + l * 30, 8, 18);
+  return c;
+}
+
+test('a light gray bubble on a dark page gets the bubble color and its text turns light', () => {
+  const c = grayPage();
+  const r = run(c);
+  assert.equal(r.bubbles, 1);
+  assert.equal(r.toneBubbles, 1);
+  assert.deepEqual(px(c, 400, 280), BUB);
+  assert.ok(lum(px(c, 307, 165)) > 200, 'text inverted');
+  assert.deepEqual(px(c, 400, 700), [90, 140, 200]);
+  assert.deepEqual(px(c, 5, 5), [0, 0, 0]);
+});
+
+test('light gray bubbles of two different tones on one page are both found', () => {
+  const c = grayPage(230);
+  ellipse(c, 400, 1050, 200, 110, [40, 40, 40]); ellipse(c, 400, 1050, 197, 107, [213, 213, 213]);
+  for (let l = 0; l < 3; l++) text(c, 305, 1010 + l * 30, 8, 18);
+  assert.equal(run(c).toneBubbles, 2);
+  assert.deepEqual(px(c, 400, 280), BUB);
+  assert.deepEqual(px(c, 400, 1130), BUB);
+});
+
+test('flat gray art and gray boxes with white-stroked lettering are not gray bubbles', () => {
+  const c = grayPage();
+  rect(c, 150, 950, 450, 1150, [230, 230, 230]);                                           // a gray door with two marks on it
+  rect(c, 200, 1000, 204, 1060, [30, 30, 30]); rect(c, 330, 1050, 336, 1056, [30, 30, 30]);
+  rect(c, 480, 1000, 780, 1150, [230, 230, 230]);                                          // a caption: black letters, white stroke
+  for (let l = 0; l < 2; l++) for (let k = 0; k < 8; k++) {
+    const x = 510 + k * 30, y = 1040 + l * 40;
+    rect(c, x - 3, y - 3, x + 11, y + 23, [255, 255, 255]); rect(c, x, y, x + 8, y + 20, [0, 0, 0]);
+  }
+  const before = c.d.slice();
+  assert.equal(run(c).toneBubbles, 1);
+  const same = (x0, y0, x1, y1) => { for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) for (let ch = 0; ch < 3; ch++) if (c.d[(y * 800 + x) * 4 + ch] !== before[(y * 800 + x) * 4 + ch]) return false; return true; };
+  assert.ok(same(140, 940, 460, 1160), 'door');
+  assert.ok(same(470, 990, 790, 1160), 'caption');
+});
+
+test('a light gray bubble is left alone when bubbles are off', () => {
+  const c = grayPage(), copy = c.d.slice();
+  run(c, { bubbles: false });
+  assert.deepEqual(c.d, copy);
 });

@@ -27,6 +27,34 @@
     "message": "B&W manga: invert the whole page",
     "description": "Popup: switch for black-and-white manga pages."
   },
+  "panelBox": {
+    "message": "Panel protection box",
+    "description": "Popup: label of the three-way choice for protection boxes around panels (a box keeps the white inside a panel from turning dark)."
+  },
+  "panelBoxOff": {
+    "message": "Off",
+    "description": "Popup: protection box choice, off. One short word."
+  },
+  "panelBoxAuto": {
+    "message": "Auto",
+    "description": "Popup: protection box choice, automatic. One short word."
+  },
+  "panelBoxAll": {
+    "message": "All panels",
+    "description": "Popup: protection box choice, every panel. Keep it short."
+  },
+  "panelBoxHintOff": {
+    "message": "White that touches the page turns dark, even where it runs into a panel",
+    "description": "Popup: hint shown while the protection box is off."
+  },
+  "panelBoxHintAuto": {
+    "message": "Panels that fade into the page keep their white inside a straight box",
+    "description": "Popup: hint shown while the protection box is on Auto."
+  },
+  "panelBoxHintAll": {
+    "message": "Every panel keeps its white inside a straight box (leaves more white)",
+    "description": "Popup: hint shown while the protection box is on for all panels."
+  },
   "pageBg": {
     "message": "Darken the page background too",
     "description": "Popup: switch for the web page's own background."

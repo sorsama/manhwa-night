@@ -1,6 +1,7 @@
 const ext = globalThis.browser || globalThis.chrome;
 const DEFAULTS = {
   sites: [], threshold: 232, bubbles: true, grayPages: true, pageBg: true,
+  panelBox: 'auto', // protection boxes around panels: 'auto' | 'all' | 'off'
   darkColor: '#121212', bubbleColor: '#26262c', textColor: '#e8e8e8',
   lang: '' // '' = follow the browser's language
 };
@@ -91,6 +92,24 @@ function paintColors() {
   document.body.style.setProperty('--text', settings.textColor);
   for (const chip of document.querySelectorAll('.chip')) chip.querySelector('code').textContent = settings[chip.dataset.color];
   $('scene').classList.toggle('plain', !settings.bubbles);
+}
+
+// ---------- Protection box (three-way choice) ----------
+
+function paintBoxMode() {
+  for (const option of $('panelBox').children) {
+    const on = option.dataset.mode === settings.panelBox;
+    option.setAttribute('aria-checked', String(on));
+    option.tabIndex = on ? 0 : -1;
+  }
+  for (const hint of document.querySelectorAll('[data-box-hint]')) hint.hidden = hint.dataset.boxHint !== settings.panelBox;
+}
+
+function setBoxMode(mode) {
+  if (mode === settings.panelBox) return;
+  settings.panelBox = mode;
+  save({ panelBox: mode });
+  paintBoxMode();
 }
 
 // ---------- Sheet (color picker and language list) ----------
@@ -324,6 +343,8 @@ function trackPointer(e) {
   $('thv').textContent = settings.threshold;
   fillSlider($('threshold'));
   for (const key of ['bubbles', 'grayPages', 'pageBg']) $(key).checked = settings[key];
+  if (!['off', 'auto', 'all'].includes(settings.panelBox)) settings.panelBox = DEFAULTS.panelBox;
+  paintBoxMode();
   paintColors();
 
   for (const [code, name] of Object.entries(LANGS)) {
@@ -361,6 +382,20 @@ function trackPointer(e) {
       paintColors();
     });
   }
+  $('panelBox').addEventListener('click', e => {
+    const option = e.target.closest('[data-mode]');
+    if (option) setBoxMode(option.dataset.mode);
+  });
+  // a radio group: the arrow keys move the choice
+  $('panelBox').addEventListener('keydown', e => {
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const options = [...$('panelBox').children], i = options.findIndex(o => o.dataset.mode === settings.panelBox);
+    const next = options[(i + step + options.length) % options.length];
+    setBoxMode(next.dataset.mode);
+    next.focus();
+  });
   for (const chip of document.querySelectorAll('.chip')) chip.addEventListener('click', () => openPicker(chip));
 
   $('langBtn').addEventListener('click', () => openSheet('langs', $('langBtn').getAttribute('aria-label'), $('langBtn')));

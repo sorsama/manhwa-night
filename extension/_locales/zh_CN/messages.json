@@ -20,6 +20,34 @@
   "grayPages": {
     "message": "黑白漫画：整页反色"
   },
+  "panelBox": {
+    "message": "分格保护框",
+    "description": "Popup: label of the three-way choice for protection boxes around panels (a box keeps the white inside a panel from turning dark)."
+  },
+  "panelBoxOff": {
+    "message": "关闭",
+    "description": "Popup: protection box choice, off. One short word."
+  },
+  "panelBoxAuto": {
+    "message": "自动",
+    "description": "Popup: protection box choice, automatic. One short word."
+  },
+  "panelBoxAll": {
+    "message": "所有分格",
+    "description": "Popup: protection box choice, every panel. Keep it short."
+  },
+  "panelBoxHintOff": {
+    "message": "与页面相连的白色全部变暗，即使它延伸进分格",
+    "description": "Popup: hint shown while the protection box is off."
+  },
+  "panelBoxHintAuto": {
+    "message": "渐隐到页面的分格，在直边框内保留白色",
+    "description": "Popup: hint shown while the protection box is on Auto."
+  },
+  "panelBoxHintAll": {
+    "message": "所有分格都在直边框内保留白色（会留下更多白色）",
+    "description": "Popup: hint shown while the protection box is on for all panels."
+  },
   "pageBg": {
     "message": "同时将网页背景变暗"
   },

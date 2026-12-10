@@ -20,6 +20,34 @@
   "grayPages": {
     "message": "Manga en blanco y negro: invertir toda la página"
   },
+  "panelBox": {
+    "message": "Caja de protección de viñetas",
+    "description": "Popup: label of the three-way choice for protection boxes around panels (a box keeps the white inside a panel from turning dark)."
+  },
+  "panelBoxOff": {
+    "message": "Apagada",
+    "description": "Popup: protection box choice, off. One short word."
+  },
+  "panelBoxAuto": {
+    "message": "Auto",
+    "description": "Popup: protection box choice, automatic. One short word."
+  },
+  "panelBoxAll": {
+    "message": "Todas",
+    "description": "Popup: protection box choice, every panel. Keep it short."
+  },
+  "panelBoxHintOff": {
+    "message": "El blanco que toca la página se oscurece, aunque entre en una viñeta",
+    "description": "Popup: hint shown while the protection box is off."
+  },
+  "panelBoxHintAuto": {
+    "message": "Las viñetas que se difuminan en la página conservan su blanco dentro de una caja recta",
+    "description": "Popup: hint shown while the protection box is on Auto."
+  },
+  "panelBoxHintAll": {
+    "message": "Todas las viñetas conservan su blanco dentro de una caja recta (queda más blanco)",
+    "description": "Popup: hint shown while the protection box is on for all panels."
+  },
   "pageBg": {
     "message": "Oscurecer también el fondo de la página"
   },

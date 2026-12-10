@@ -11,7 +11,9 @@
     "lint:firefox": "npm run build && web-ext lint --source-dir dist/firefox",
     "sign:firefox": "npm run build && web-ext sign --source-dir dist/firefox --channel unlisted --artifacts-dir dist",
     "eval:fetch": "node tools/eval/fetch-gt.js eval-data",
-    "eval": "node tools/eval/run.js eval-data/list.txt eval-runs/latest"
+    "eval": "node tools/eval/run.js eval-data/list.txt eval-runs/latest",
+    "bench": "node tools/eval/bench.js eval-data/list.txt eval-runs/latest",
+    "bench:browser": "node tools/eval/browser-bench.js eval-data/list.txt"
   },
   "devDependencies": {
     "playwright-core": "^1.65.2",

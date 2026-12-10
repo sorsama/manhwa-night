@@ -20,6 +20,34 @@
   "grayPages": {
     "message": "白黒マンガ: ページ全体を反転"
   },
+  "panelBox": {
+    "message": "コマ保護ボックス",
+    "description": "Popup: label of the three-way choice for protection boxes around panels (a box keeps the white inside a panel from turning dark)."
+  },
+  "panelBoxOff": {
+    "message": "オフ",
+    "description": "Popup: protection box choice, off. One short word."
+  },
+  "panelBoxAuto": {
+    "message": "自動",
+    "description": "Popup: protection box choice, automatic. One short word."
+  },
+  "panelBoxAll": {
+    "message": "すべてのコマ",
+    "description": "Popup: protection box choice, every panel. Keep it short."
+  },
+  "panelBoxHintOff": {
+    "message": "ページにつながる白は、コマの中に入り込んでいてもすべて暗くします",
+    "description": "Popup: hint shown while the protection box is off."
+  },
+  "panelBoxHintAuto": {
+    "message": "ページへぼかして溶け込むコマは、まっすぐな枠の中の白を残します",
+    "description": "Popup: hint shown while the protection box is on Auto."
+  },
+  "panelBoxHintAll": {
+    "message": "すべてのコマで、まっすぐな枠の中の白を残します（白が多く残ります）",
+    "description": "Popup: hint shown while the protection box is on for all panels."
+  },
   "pageBg": {
     "message": "ページの背景も暗くする"
   },

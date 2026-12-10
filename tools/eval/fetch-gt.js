@@ -21,13 +21,14 @@ async function get(url, file) {
   const sharp = require('sharp');
   const lines = [];
   for (const id of IDS) {
-    const img = path.join(dir, `${id}_base.png`), gt = path.join(dir, `${id}_bubble.png`);
+    const img = path.join(dir, `${id}_base.png`), gt = path.join(dir, `${id}_bubble.png`), info = path.join(dir, `${id}_info.json`);
     await get(BASE + id + '/base.png', img);
     await get(BASE + id + '/conf_bubble_seg.png', gt);
+    await get(BASE + id + '/info.json', info);   // text boxes, used by bench.js
     const { height } = await sharp(img, { limitInputPixels: false }).metadata();
     for (let y = 0; y < height; y += SLICE) {
       const r = `#${y}-${Math.min(height, y + SLICE)}`;
-      lines.push(`${img}${r}\t${gt}${r}`);
+      lines.push(`${img}${r}\t${gt}${r}\t${info}`);
     }
     console.log(id, height);
   }

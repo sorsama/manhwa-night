@@ -20,6 +20,34 @@
   "grayPages": {
     "message": "Manga noir et blanc : inverser toute la page"
   },
+  "panelBox": {
+    "message": "Boîte de protection des cases",
+    "description": "Popup: label of the three-way choice for protection boxes around panels (a box keeps the white inside a panel from turning dark)."
+  },
+  "panelBoxOff": {
+    "message": "Désactivée",
+    "description": "Popup: protection box choice, off. One short word."
+  },
+  "panelBoxAuto": {
+    "message": "Auto",
+    "description": "Popup: protection box choice, automatic. One short word."
+  },
+  "panelBoxAll": {
+    "message": "Toutes",
+    "description": "Popup: protection box choice, every panel. Keep it short."
+  },
+  "panelBoxHintOff": {
+    "message": "Le blanc qui touche la page devient sombre, même s'il entre dans une case",
+    "description": "Popup: hint shown while the protection box is off."
+  },
+  "panelBoxHintAuto": {
+    "message": "Les cases qui se fondent dans la page gardent leur blanc dans une boîte droite",
+    "description": "Popup: hint shown while the protection box is on Auto."
+  },
+  "panelBoxHintAll": {
+    "message": "Toutes les cases gardent leur blanc dans une boîte droite (il reste plus de blanc)",
+    "description": "Popup: hint shown while the protection box is on for all panels."
+  },
   "pageBg": {
     "message": "Assombrir aussi le fond de la page"
   },
