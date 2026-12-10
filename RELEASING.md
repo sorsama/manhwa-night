@@ -2,7 +2,7 @@
 
 A release is a git tag. Pushing `v1.6.1` runs [`.github/workflows/release.yml`](.github/workflows/release.yml), which:
 
-1. checks that the tag, `package.json` and `extension/manifest.json` carry the same version, then runs the unit tests, the Firefox lint and the Chrome E2E test;
+1. checks that the tag, `package.json` and `extension/manifest.json` carry the same version, then runs the unit tests, the Firefox lint and the Chromium E2E test;
 2. creates a GitHub release with `manhwa-night-<version>-chrome.zip` and the unsigned `.xpi`, using that version's section of `CHANGELOG.md` as the notes;
 3. uploads the Chrome package to the Chrome Web Store and submits it for review;
 4. submits the Firefox package to addons.mozilla.org (AMO) as a listed version.

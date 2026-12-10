@@ -1,5 +1,7 @@
-// End-to-end tests: loads the real extension into Chrome and reads pixels back.
-// Run: CHROME_PATH=/path/to/chrome node --test test/e2e.test.js
+// End-to-end tests: loads the real extension into Chromium and reads pixels back.
+// Run: npx playwright-core install chromium (once), then node --test test/e2e.test.js
+// Branded Google Chrome and Edge no longer accept --load-extension, so the tests use Playwright's
+// Chromium. CHROME_PATH can point at another Chromium or Chrome for Testing binary.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const http = require('node:http');
@@ -10,7 +12,7 @@ const { chromium } = require('playwright-core');
 
 const EXT = path.resolve(__dirname, '../extension');
 const FIX = path.resolve(__dirname, 'fixtures');
-const CHROME = process.env.CHROME_PATH || '/usr/bin/google-chrome';
+const CHROME = process.env.CHROME_PATH;
 const SITE = 'http://127.0.0.1:8801';
 const CDN_CORS = 'http://localhost:8802';   // sends Access-Control-Allow-Origin: *
 const CDN_HOTLINK = 'http://localhost:8803'; // no CORS, 403 unless Referer is the reader site
@@ -69,7 +71,7 @@ test.before(async () => {
 
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'mn-'));
   ctx = await chromium.launchPersistentContext(profile, {
-    executablePath: CHROME,
+    ...(CHROME ? { executablePath: CHROME } : { channel: 'chromium' }),
     headless: true,
     args: ['--headless=new', `--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`],
     viewport: { width: 900, height: 1000 }

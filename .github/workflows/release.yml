@@ -22,10 +22,9 @@ jobs:
         run: node scripts/sync-version.js --check "${GITHUB_REF_NAME#v}"
       - run: npm test
       - run: npm run lint:firefox
-      - name: E2E (Chrome)
+      - run: npx playwright-core install --with-deps chromium
+      - name: E2E (Chromium)
         run: npm run test:e2e
-        env:
-          CHROME_PATH: /usr/bin/google-chrome
       - uses: actions/upload-artifact@v4
         with:
           name: dist

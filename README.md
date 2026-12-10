@@ -81,7 +81,7 @@ Besides these numbers, every change is checked by eye on several hundred more pa
 ```bash
 npm install
 npm test               # unit tests (Node, no browser)
-npm run test:e2e       # E2E in real Chrome with the extension loaded (CHROME_PATH=/path/to/chrome)
+npm run test:e2e       # E2E in Chromium with the extension loaded (once: npx playwright-core install chromium)
 npm run lint:firefox   # build + Mozilla web-ext lint
 npm run eval:fetch     # download the annotated eval set (≈290 MB) into eval-data/
 npm run eval           # run it -> eval-runs/latest/ (side-by-side sheets + results.json)

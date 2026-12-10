@@ -27,7 +27,7 @@ Please do not attach whole chapters. A cropped panel is enough.
    ```
 
    `compare.js` lists the slices whose bubble recall changed. Open their `*.jpg` sheets (original | result) and look at them. Recall alone cannot see art damaged outside the bubbles, so also look at a sample of the sheets, and at any slice whose `fpBub` (bubble paint outside the masks) went up.
-5. If you can, also run `npm run test:e2e` (needs Chrome) and `npm run lint:firefox`.
+5. If you can, also run `npm run test:e2e` (needs Playwright's Chromium: `npx playwright-core install chromium`) and `npm run lint:firefox`.
 
 ## Rules the processor follows
 
